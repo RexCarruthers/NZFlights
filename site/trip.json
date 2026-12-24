@@ -1,0 +1,14 @@
+{
+  "title": "Queenstown golf trip flights",
+  "depart": "2027-05-02",
+  "return": "2027-05-07",
+  "currency": "AUD",
+  "origins": [
+    { "code": "ROK", "city": "Rockhampton", "travellers": 1 },
+    { "code": "BNE", "city": "Brisbane", "travellers": 2 },
+    { "code": "MEL", "city": "Melbourne", "travellers": 1 }
+  ],
+  "destinations": [
+    { "code": "ZQN", "city": "Queenstown" }
+  ]
+}

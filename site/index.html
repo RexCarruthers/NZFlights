@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Queenstown golf trip flights</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 1v14M5 1l8 3.5L5 8' fill='%23008a17' stroke='%23008a17' stroke-width='1.5'/></svg>">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,.10);
+  --good: #006c10; --wash: rgba(11,11,11,.05);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10);
+    --good: #53c556; --wash: rgba(255,255,255,.07);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 0; }
+h3 { font-size: 16px; margin: 0; display: flex; align-items: center; gap: 8px; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+.muted { color: var(--ink-2); }
+.small { font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+section { margin-top: 24px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-size: 14px; color: var(--ink-2); padding: 0; margin-bottom: 4px; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 3px; }
+.seg label { cursor: pointer; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: block; padding: 6px 12px; border-radius: 6px; font-size: 14px; white-space: nowrap; }
+.seg label:hover span { background: var(--wash); }
+.seg input:checked + span { background: var(--ink); color: var(--surface); }
+.seg input:focus-visible + span { outline: 2px solid var(--s1); outline-offset: 2px; }
+
+.notice { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); }
+.tiles { display: grid; grid-template-columns: 1.35fr repeat(3, 1fr); gap: 12px; }
+.tile .value { font-size: 30px; font-weight: 600; line-height: 1.2; margin: 6px 0 4px; }
+.unit { font-size: 14px; font-weight: 400; color: var(--ink-2); white-space: nowrap; }
+.tile.total .value { font-size: 48px; line-height: 1.1; }
+.down { color: var(--good); font-weight: 600; }
+.up { font-weight: 600; }
+.key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; flex: none; }
+
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+#plot { position: relative; margin-top: 12px; }
+#plot svg { display: block; width: 100%; height: 300px; touch-action: pan-y; }
+#plot svg:focus-visible { outline: 2px solid var(--s1); outline-offset: 4px; border-radius: 4px; }
+#plot text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+#tip {
+  position: absolute; top: 0; pointer-events: none; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--axis); border-radius: 8px; padding: 8px 12px; font-size: 14px; white-space: nowrap;
+}
+#tip div { display: flex; align-items: center; gap: 8px; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 16px 8px 0; border-top: 1px solid var(--grid); white-space: nowrap; }
+thead th { border-top: 0; color: var(--ink-2); font-weight: 400; }
+.num { font-variant-numeric: tabular-nums; }
+.city { margin-top: 12px; }
+.city-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
+summary { cursor: pointer; font-weight: 600; }
+details .scroll { margin-top: 12px; max-height: 420px; }
+footer { margin-top: 32px; }
+footer p + p { margin-top: 8px; }
+
+@media (max-width: 860px) {
+  .tiles { grid-template-columns: repeat(3, 1fr); }
+  .tile.total { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .tiles { grid-template-columns: 1fr; }
+  .seg span { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Queenstown golf trip flights</h1>
+    <p class="muted" id="subtitle">Loading prices…</p>
+  </header>
+
+  <div class="filters" id="filters" hidden>
+    <fieldset id="dest-set"><legend>Flying to</legend><div class="seg" id="f-dest"></div></fieldset>
+    <fieldset><legend>Outbound flight</legend><div class="seg" id="f-fare"></div></fieldset>
+    <fieldset><legend>Chart shows</legend><div class="seg" id="f-range"></div></fieldset>
+  </div>
+
+  <p class="notice" id="notice" role="status" hidden></p>
+
+  <div id="content" hidden>
+    <section class="tiles" id="tiles" aria-label="Latest prices"></section>
+
+    <section class="card">
+      <div class="chart-head">
+        <h2>Return fare per person</h2>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div id="plot"></div>
+      <p class="muted small" id="chart-note"></p>
+    </section>
+
+    <section>
+      <h2>Flights at the latest check</h2>
+      <div id="options"></div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Price on each day</summary>
+        <div class="scroll" id="history"></div>
+      </details>
+    </section>
+  </div>
+
+  <footer class="muted small">
+    <p>Prices are the lowest return fare for one adult in economy, from Google Flights. Flight times are for the outbound leg; the fare includes the cheapest return flight that goes with it.</p>
+    <p>Checked bags may cost extra, so add golf clubs before comparing airlines.</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const state = { dest: null, fare: "day", range: "all" };
+let trip, prices;
+
+// Everything from the data files goes in as text, never as HTML.
+function el(tag, props = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k === "style" ? node.style.cssText = v : node[k] = v;
+  node.append(...kids.filter(k => k != null));
+  return node;
+}
+function svg(tag, attrs = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+const toMs = d => Date.parse(d + "T00:00:00Z");
+const fmtDate = (d, opts) => new Date(typeof d === "number" ? d : toMs(d))
+  .toLocaleDateString("en-AU", { timeZone: "UTC", ...opts });
+const shortDate = d => fmtDate(d, { day: "numeric", month: "short" }).replace(/ /g, "\u00a0");
+const money = n => n == null ? "–" : "$" + n.toLocaleString("en-AU");
+const color = i => `var(--s${i + 1})`;
+const key = i => el("span", { className: "key", style: `background:${color(i)}` });
+const routeOf = o => prices.routes?.[`${o.code}-${state.dest}`] || {};
+
+// One {d, p} point per day. Google's history fills days before our own checks.
+function series(origin) {
+  const route = routeOf(origin), byDay = new Map();
+  if (state.fare === "any") for (const [d, p] of route.google || []) byDay.set(d, p);
+  for (const h of route.history || []) if (h[state.fare] != null) byDay.set(h.d, h[state.fare]);
+  return [...byDay].map(([d, p]) => ({ d, p })).sort((a, b) => a.d < b.d ? -1 : 1);
+}
+
+// The fare at the latest check, or null when that check found none.
+function current(origin) {
+  return routeOf(origin).history?.at(-1)?.[state.fare] ?? null;
+}
+
+function totals(all) {
+  const maps = all.map(s => new Map(s.map(x => [x.d, x.p])));
+  return all[0].filter(x => maps.every(m => m.has(x.d))).map(x => ({
+    d: x.d, p: maps.reduce((sum, m, i) => sum + m.get(x.d) * trip.origins[i].travellers, 0)
+  }));
+}
+
+function changeLine(points) {
+  const now = points.at(-1), before = points.at(-2);
+  if (!before) return el("p", { className: "small muted" }, "First check");
+  const diff = now.p - before.p;
+  if (!diff) return el("p", { className: "small muted" }, `No change since ${shortDate(before.d)}`);
+  return el("p", { className: "small" },
+    el("span", { className: diff < 0 ? "down" : "up" }, `${diff < 0 ? "▼" : "▲"} ${money(Math.abs(diff))}`),
+    ` since ${shortDate(before.d)}`);
+}
+function lowLine(points) {
+  const low = points.reduce((a, b) => b.p < a.p ? b : a);
+  return el("p", { className: "small muted" }, `Lowest seen ${money(low.p)} on ${shortDate(low.d)}`);
+}
+
+function drawTiles(all) {
+  const people = trip.origins.reduce((n, o) => n + o.travellers, 0);
+  const now = trip.origins.map(current);
+  const complete = now.every(p => p != null);
+  const sum = now.reduce((n, p, i) => n + p * trip.origins[i].travellers, 0);
+  const total = totals(all);
+  const tiles = [el("div", { className: "card tile total" },
+    el("p", {}, `Whole group, ${people} people`),
+    el("p", { className: "value" }, complete ? money(sum) : "–"),
+    complete && total.length ? changeLine(total) : el("p", { className: "small muted" }, "Needs a fare from every city"),
+    complete && total.length ? lowLine(total) : null)];
+  trip.origins.forEach((o, i) => {
+    tiles.push(el("div", { className: "card tile" },
+      el("h3", {}, key(i), o.city),
+      el("p", { className: "value" }, money(now[i]),
+        now[i] != null ? el("span", { className: "unit" }, " per person") : null),
+      now[i] != null ? changeLine(all[i]) : el("p", { className: "small muted" }, "No fare at the latest check"),
+      all[i].length ? lowLine(all[i]) : null));
+  });
+  $("tiles").replaceChildren(...tiles);
+}
+
+function niceTicks(lo, hi) {
+  const raw = Math.max(hi - lo, 40) / 4, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const ticks = [];
+  for (let t = Math.floor(lo / step) * step; ; t += step) { ticks.push(t); if (t >= hi) break; }
+  if (ticks.length < 2) ticks.push(ticks[0] + step);
+  return ticks;
+}
+
+function drawChart(all) {
+  const plot = $("plot");
+  const latest = Math.max(...all.flat().map(x => toMs(x.d)));
+  const from = state.range === "all" ? -Infinity : latest - state.range * DAY;
+  const shown = all.map(s => s.filter(x => toMs(x.d) >= from));
+  const flat = shown.flat();
+  $("legend").replaceChildren(...trip.origins.map((o, i) => el("span", {}, key(i), o.city)));
+  const firstCheck = trip.origins.map(o => routeOf(o).history?.[0]?.d).filter(Boolean).sort()[0];
+  $("chart-note").textContent = !flat.length ? ""
+    : state.fare === "any" && flat.some(x => x.d < firstCheck)
+      ? `Prices before ${shortDate(firstCheck)} come from Google's price history.`
+      : flat.every(x => x.d === flat[0].d) ? "The lines build up as each day's prices come in." : "";
+  if (!flat.length) {
+    plot.replaceChildren(el("p", { className: "muted" }, "No prices to chart for this choice yet."));
+    return;
+  }
+
+  const W = Math.max(plot.clientWidth, 280), H = 300;
+  const m = { l: 52, r: 16, t: 12, b: 28 };
+  let x0 = Math.min(...flat.map(p => toMs(p.d))), x1 = latest;
+  if (x0 === x1) { x0 -= DAY; x1 += DAY; }
+  const ticks = niceTicks(Math.min(...flat.map(p => p.p)), Math.max(...flat.map(p => p.p)));
+  const x = d => m.l + (toMs(d) - x0) / (x1 - x0) * (W - m.l - m.r);
+  const y = p => H - m.b - (p - ticks[0]) / (ticks.at(-1) - ticks[0]) * (H - m.t - m.b);
+
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, tabindex: 0, role: "img",
+    "aria-label": "Line chart of return fares by day. Use the left and right arrow keys to read each day." });
+  ticks.forEach((t, i) => {
+    root.append(svg("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: i ? "var(--grid)" : "var(--axis)" }),
+      svg("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }, money(t)));
+  });
+  const days = [...new Set(flat.map(p => p.d))].sort();
+  const every = Math.ceil(days.length / Math.max(2, Math.floor((W - m.l) / 90)));
+  let lastX = Infinity;
+  for (let i = days.length - 1; i >= 0; i -= every) { // count back from the latest day
+    const d = days[i];
+    if (lastX - x(d) < 56) continue;
+    lastX = x(d);
+    const anchor = x(d) > W - 40 ? "end" : x(d) < m.l + 20 ? "start" : "middle";
+    root.append(svg("text", { x: x(d), y: H - 8, "text-anchor": anchor }, shortDate(d)));
+  }
+  shown.forEach((s, i) => {
+    if (s.length > 1) root.append(svg("polyline", { points: s.map(p => `${x(p.d)},${y(p.p)}`).join(" "),
+      fill: "none", stroke: color(i), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    if (s.length) root.append(svg("circle", { cx: x(s.at(-1).d), cy: y(s.at(-1).p), r: 5,
+      fill: color(i), stroke: "var(--surface)", "stroke-width": 2 }));
+  });
+
+  const hair = svg("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", visibility: "hidden" });
+  const tip = el("div", { id: "tip", hidden: true });
+  root.append(hair);
+  let at = days.length - 1;
+  const show = i => {
+    at = Math.max(0, Math.min(days.length - 1, i));
+    const d = days[at], px = x(d);
+    hair.setAttribute("x1", px); hair.setAttribute("x2", px); hair.setAttribute("visibility", "visible");
+    tip.replaceChildren(el("div", { className: "muted" }, fmtDate(d, { weekday: "short", day: "numeric", month: "short", year: "numeric" })),
+      ...shown.map((s, n) => el("div", {}, key(n), el("strong", { className: "num" }, money(s.find(p => p.d === d)?.p)),
+        el("span", { className: "muted" }, trip.origins[n].city))));
+    tip.hidden = false;
+    const w = tip.offsetWidth;
+    tip.style.left = Math.max(0, px + 12 + w > W ? px - 12 - w : px + 12) + "px";
+  };
+  const hide = () => { tip.hidden = true; hair.setAttribute("visibility", "hidden"); };
+  const near = e => {
+    const px = e.clientX - root.getBoundingClientRect().left;
+    let best = 0;
+    days.forEach((d, i) => { if (Math.abs(x(d) - px) < Math.abs(x(days[best]) - px)) best = i; });
+    show(best);
+  };
+  root.addEventListener("pointermove", near);
+  root.addEventListener("pointerdown", near);
+  root.addEventListener("pointerleave", hide);
+  root.addEventListener("focus", () => { if (root.matches(":focus-visible")) show(days.length - 1); });
+  root.addEventListener("blur", hide);
+  root.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); show(at + (e.key === "ArrowLeft" ? -1 : 1)); }
+  });
+  plot.replaceChildren(root, tip);
+}
+
+function table(heads, rows) {
+  return el("table", {},
+    el("thead", {}, el("tr", {}, ...heads.map(h => el("th", { scope: "col" }, h)))),
+    el("tbody", {}, ...rows.map(r => el("tr", {}, ...r.map(c => el("td", { className: "num" }, c))))));
+}
+const clock = t => {
+  const [h, min] = t.slice(11).split(":").map(Number);
+  return `${h % 12 || 12}:${String(min).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+};
+const length = n => n == null ? "–" : `${Math.floor(n / 60)} h ${n % 60} min`;
+
+function drawOptions() {
+  $("options").replaceChildren(...trip.origins.map((o, i) => {
+    const route = routeOf(o);
+    const list = (route.options || []).filter(f => state.fare === "any" || f.sameDay);
+    const url = "https://www.google.com/travel/flights?" + new URLSearchParams({
+      q: `Flights from ${o.code} to ${state.dest} on ${trip.depart} through ${trip.return}`,
+      curr: trip.currency, gl: "au", hl: "en" });
+    const rating = ["low", "typical", "high"].includes(route.level) ? `Google rates prices as ${route.level}` : "";
+    return el("div", { className: "card city" },
+      el("div", { className: "city-head" },
+        el("h3", {}, key(i), `${o.city} (${o.travellers} ${o.travellers === 1 ? "person" : "people"})`),
+        el("p", { className: "small muted" }, rating ? rating + " · " : "",
+          el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, "Search on Google Flights"))),
+      route.error ? el("p", { className: "small muted" },
+        route.checked ? `The latest check failed. These are from ${shortDate(route.checked)}.` : "No prices found yet for this route.") : null,
+      list.length ? el("div", { className: "scroll" }, table(
+        ["Fare", "Airline", "Leaves", "Arrives", "Travel time", "Stops"],
+        list.map(f => [el("strong", {}, money(f.price)), f.airline, clock(f.leaves),
+          clock(f.arrives) + (f.sameDay ? "" : `, ${shortDate(f.arrives.slice(0, 10))}`),
+          length(f.minutes), f.via.length ? `${f.via.length} (${f.via.join(", ")})` : "Direct"])))
+        : route.checked ? el("p", { className: "small muted" }, "No flights that arrive the same day. Try “Cheapest overall”.") : null);
+  }));
+}
+
+function drawHistory(all) {
+  const maps = all.map(s => new Map(s.map(p => [p.d, p.p])));
+  const days = [...new Set(all.flat().map(p => p.d))].sort().reverse();
+  $("history").replaceChildren(table(["Date", ...trip.origins.map(o => o.city)],
+    days.map(d => [fmtDate(d, { day: "numeric", month: "short", year: "numeric" }), ...maps.map(m => money(m.get(d)))])));
+}
+
+function draw() {
+  const all = trip.origins.map(series);
+  drawTiles(all); drawChart(all); drawOptions(); drawHistory(all);
+}
+
+function segment(id, name, choices) {
+  $(id).replaceChildren(...choices.map(([value, label]) => {
+    const input = el("input", { type: "radio", name, value, checked: state[name] === value });
+    input.addEventListener("change", () => { state[name] = value; draw(); });
+    return el("label", {}, input, el("span", {}, label));
+  }));
+}
+function notice(text) { $("notice").textContent = text; $("notice").hidden = false; }
+
+async function load(path) {
+  const res = await fetch(`${path}?t=${Date.now()}`);
+  if (!res.ok) throw new Error(`${path}: ${res.status}`);
+  return res.json();
+}
+
+(async () => {
+  try {
+    [trip, prices] = await Promise.all([load("trip.json"), load("data/prices.json")]);
+  } catch (err) {
+    console.error(err);
+    $("subtitle").textContent = "";
+    notice(location.protocol === "file:"
+      ? "Prices can't load when this file is opened straight from a folder. Open the published page instead."
+      : "The prices couldn't be loaded. Refresh the page to try again.");
+    return;
+  }
+  document.title = $("title").textContent = trip.title;
+  const long = { weekday: "short", day: "numeric", month: "short" };
+  const togo = Math.ceil((toMs(trip.depart) - Date.now()) / DAY);
+  const updated = prices.updated && new Date(prices.updated);
+  $("subtitle").textContent = [
+    `${fmtDate(trip.depart, long)} to ${fmtDate(trip.return, { ...long, year: "numeric" })}`,
+    togo > 0 ? `${togo} ${togo === 1 ? "day" : "days"} to go` : null,
+    updated ? `prices checked ${updated.toLocaleString("en-AU", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}` : null
+  ].filter(Boolean).join(" · ");
+
+  const saved = prices.trip;
+  if (!updated || saved?.depart !== trip.depart || saved?.return !== trip.return || saved?.currency !== trip.currency) {
+    notice("No prices yet for these dates. They'll appear after the next daily check.");
+    return;
+  }
+  if (togo > 0 && Date.now() - updated > 36 * 3600000)
+    notice("The daily check has missed at least a day, so these prices may be out of date.");
+
+  state.dest = trip.destinations[0].code;
+  segment("f-dest", "dest", trip.destinations.map(d => [d.code, d.city]));
+  $("dest-set").hidden = trip.destinations.length < 2; // nothing to choose between
+  segment("f-fare", "fare", [["day", "Arrives same day"], ["any", "Cheapest overall"]]);
+  segment("f-range", "range", [["all", "All"], [30, "30 days"], [7, "7 days"]]);
+  $("filters").hidden = $("content").hidden = false;
+  draw();
+  let width = $("plot").clientWidth;
+  new ResizeObserver(() => {
+    if ($("plot").clientWidth !== width) { width = $("plot").clientWidth; drawChart(trip.origins.map(series)); }
+  }).observe($("plot"));
+})();
+</script>
+</body>
+</html>
