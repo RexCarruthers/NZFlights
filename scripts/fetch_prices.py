@@ -102,8 +102,10 @@ def update_route(route, data, trip, today):
             day = datetime.fromtimestamp(point[0], AEST).date().isoformat()
             google[day] = round(point[1])
 
-    # Keep the cheapest few, and make sure same-day flights are among them.
-    keep = same_day[:4]
+    # Keep the cheapest few, always including the cheapest direct flight and
+    # some that arrive the same day.
+    keep = [o for o in options if not o["via"]][:1]
+    keep += [o for o in same_day if o not in keep][:3]
     keep += [o for o in options if o not in keep][: MAX_OPTIONS - len(keep)]
     typical = insights.get("typical_price_range") or []
     route.update({

@@ -6,12 +6,7 @@ on:
   workflow_dispatch: # adds the "Run workflow" button
   push: # republish the page when it is edited (no price search)
     branches: [main, master]
-    paths: ["site/**"]
-
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+    paths: ["site/**", ".github/workflows/update-prices.yml"]
 
 concurrency:
   group: flight-prices
@@ -20,9 +15,9 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: read
     steps:
       - uses: actions/checkout@v7
 
@@ -48,5 +43,34 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
-      - id: deploy
+
+  # GitHub can take a while to list a page that was just uploaded, and the deploy
+  # step fails if it looks too early (actions/deploy-pages issue 451). A separate
+  # job and two retries get past that.
+  publish:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.try1.outputs.page_url || steps.try2.outputs.page_url || steps.try3.outputs.page_url }}
+    steps:
+      - id: try1
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - if: steps.try1.outcome == 'failure'
+        run: sleep 30
+      - id: try2
+        if: steps.try1.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - if: steps.try2.outcome == 'failure'
+        run: sleep 90
+      - id: try3
+        if: steps.try2.outcome == 'failure'
         uses: actions/deploy-pages@v5
