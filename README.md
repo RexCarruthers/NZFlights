@@ -6,8 +6,9 @@ a day, saves them, and republishes the page. No computer needs to be on.
 ## Set it up (once)
 
 1. **Get a price key.** Sign up for the free plan at <https://serpapi.com> and
-   copy your API key. The free plan allows 250 searches a month; this uses 3 a
-   day, about 93 a month.
+   copy your API key. The free plan allows 250 searches a month; the daily
+   prices use 3 a day, about 93 a month, and return flights and bag fares use some
+   of the rest.
 2. **Put this folder on GitHub.** In GitHub Desktop: *File > Add local
    repository* and choose this folder. Type a summary such as "First version" at
    the bottom left and click *Commit to main*. Then click *Publish repository*,
