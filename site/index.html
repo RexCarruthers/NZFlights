@@ -82,12 +82,16 @@ thead th { border-top: 0; color: var(--ink-2); font-weight: 400; }
 .city-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
 summary { cursor: pointer; font-weight: 600; }
 details .scroll { margin-top: 12px; max-height: 420px; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 16px 0; }
+.facts .value { font-size: 24px; font-weight: 600; line-height: 1.3; }
+#weather-body .scroll { margin: 12px 0; }
 footer { margin-top: 32px; }
 footer p + p { margin-top: 8px; }
 
 @media (max-width: 860px) {
   .tiles { grid-template-columns: repeat(3, 1fr); }
   .tile.total { grid-column: 1 / -1; }
+  .facts { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
   .tiles { grid-template-columns: 1fr; }
@@ -134,6 +138,12 @@ footer p + p { margin-top: 8px; }
       </details>
     </section>
   </div>
+
+  <section class="card" id="weather" hidden>
+    <h2 id="weather-title"></h2>
+    <div id="weather-body"></div>
+    <p class="muted small">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+  </section>
 
   <footer class="muted small">
     <p>Prices are the lowest return fare for one adult in economy, from Google Flights. Flight times are for the outbound leg; the fare includes the cheapest return flight that goes with it.</p>
@@ -373,6 +383,66 @@ function segment(id, name, choices) {
 }
 function notice(text) { $("notice").textContent = text; $("notice").hidden = false; }
 
+// Weather: past averages until the trip is close enough for a live forecast.
+const FORECAST_DAYS = 16; // how far ahead Open-Meteo goes, counting today
+const SKY = [[0, "Clear"], [1, "Mostly clear"], [2, "Partly cloudy"], [3, "Cloudy"], [48, "Fog"], [57, "Drizzle"],
+  [65, "Rain"], [67, "Freezing rain"], [77, "Snow"], [82, "Showers"], [86, "Snow showers"], [99, "Thunderstorms"]];
+const sky = code => code == null ? "–" : (SKY.find(([max]) => code <= max) || [0, "–"])[1];
+const unit = (n, u) => n == null ? "–" : `${Math.round(n)}${u}`;
+const isoDay = ms => new Date(ms).toISOString().slice(0, 10);
+
+async function getForecast(w, today) {
+  const started = Math.round((toMs(today) - toMs(trip.depart)) / DAY);
+  const res = await fetch("https://api.open-meteo.com/v1/forecast?" + new URLSearchParams({
+    latitude: w.latitude, longitude: w.longitude, timezone: w.timezone,
+    forecast_days: FORECAST_DAYS, past_days: Math.max(0, started),
+    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max" }));
+  if (!res.ok) throw new Error(`forecast: ${res.status}`);
+  const d = (await res.json()).daily;
+  return d.time.map((day, i) => ({ day, code: d.weather_code[i], high: d.temperature_2m_max[i],
+    low: d.temperature_2m_min[i], chance: d.precipitation_probability_max[i], rain: d.precipitation_sum[i],
+    gust: d.wind_gusts_10m_max[i] })).filter(x => x.day >= trip.depart && x.day <= trip.return && x.high != null);
+}
+
+function typicalWeather(w) {
+  const t = w.typical;
+  const fact = (label, value, note) => el("div", {}, el("p", { className: "small muted" }, label),
+    el("p", { className: "value" }, value), el("p", { className: "small muted" }, note));
+  return [el("div", { className: "facts" },
+    fact("Daytime high", `${t.high}°C`, `Ranged from ${t.highRange[0]}° to ${t.highRange[1]}°`),
+    fact("Overnight low", `${t.low}°C`, `Ranged from ${t.lowRange[0]}° to ${t.lowRange[1]}°`),
+    fact("Rain", t.rain, "Days with 1 mm or more"),
+    fact("Sunset", t.sunset, `Sunrise ${t.sunrise}`))];
+}
+
+async function drawWeather() {
+  const w = await load("data/weather.json");
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: w.timezone }).format(new Date());
+  const opens = isoDay(toMs(trip.depart) - (FORECAST_DAYS - 1) * DAY);
+  let days = [], note = "";
+  if (today < opens) note = `The live forecast will appear here from ${fmtDate(opens, { day: "numeric", month: "long" })}.`;
+  else if (today <= trip.return) {
+    try { days = await getForecast(w, today); } catch (err) { console.error(err); }
+    if (!days.length) note = "The live forecast couldn't be loaded. Refresh the page to try again.";
+  }
+  const body = [];
+  if (days.length) {
+    const last = days.at(-1).day;
+    body.push(el("div", { className: "scroll" }, table(
+      ["Day", "Weather", "High", "Low", "Chance of rain", "Rain", "Wind gusts"],
+      days.map(x => [fmtDate(x.day, { weekday: "short", day: "numeric", month: "short" }), sky(x.code),
+        unit(x.high, "°C"), unit(x.low, "°C"), unit(x.chance, "%"), unit(x.rain, " mm"), unit(x.gust, " km/h")]))));
+    note = [last < trip.return ? `Days after ${shortDate(last)} are still too far ahead.` : "",
+      toMs(last) - toMs(today) > 7 * DAY ? "Forecasts more than a week ahead often change." : ""].filter(Boolean).join(" ");
+  } else {
+    body.push(el("p", { className: "muted" }, `Typical conditions, based on ${w.typical.period}`), ...typicalWeather(w));
+  }
+  if (note) body.push(el("p", {}, note));
+  $("weather-title").textContent = days.length ? `${w.place} forecast` : `${w.place} weather in early May`;
+  $("weather-body").replaceChildren(...body);
+  $("weather").hidden = false;
+}
+
 async function load(path) {
   const res = await fetch(`${path}?t=${Date.now()}`);
   if (!res.ok) throw new Error(`${path}: ${res.status}`);
@@ -391,6 +461,7 @@ async function load(path) {
     return;
   }
   document.title = $("title").textContent = trip.title;
+  drawWeather().catch(console.error); // the prices still show if this fails
   const long = { weekday: "short", day: "numeric", month: "short" };
   const togo = Math.ceil((toMs(trip.depart) - Date.now()) / DAY);
   const updated = prices.updated && new Date(prices.updated);

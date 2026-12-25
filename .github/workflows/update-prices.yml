@@ -2,7 +2,9 @@ name: Update flight prices
 
 on:
   schedule:
-    - cron: "17 20 * * *" # 6:17 am AEST / 7:17 am AEDT, every day
+    # 6:17 am, 10:17 am and 2:17 pm AEST. GitHub sometimes skips a scheduled run,
+    # so the later two are backups: they search only if today's prices are missing.
+    - cron: "17 20,0,4 * * *"
   workflow_dispatch: # adds the "Run workflow" button
   push: # republish the page when it is edited (no price search)
     branches: [main, master]

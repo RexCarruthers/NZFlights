@@ -1,0 +1,16 @@
+{
+  "place": "Queenstown",
+  "latitude": -45.03,
+  "longitude": 168.66,
+  "timezone": "Pacific/Auckland",
+  "typical": {
+    "period": "2–7 May, 2017 to 2026",
+    "high": 14,
+    "highRange": [8, 19],
+    "low": 7,
+    "lowRange": [2, 13],
+    "rain": "1 day in 3",
+    "sunrise": "7:40 am",
+    "sunset": "5:40 pm"
+  }
+}

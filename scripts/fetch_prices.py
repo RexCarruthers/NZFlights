@@ -119,6 +119,13 @@ def update_route(route, data, trip, today):
     })
 
 
+def done_today(prices, trip, today):
+    """True if every route already has a successful check for today."""
+    routes = [prices["routes"].get(f"{o['code']}-{d['code']}", {})
+              for d in trip["destinations"] for o in trip["origins"]]
+    return all(r.get("checked") == today and not r.get("error") for r in routes)
+
+
 def main():
     key = os.environ.get("SERPAPI_KEY", "").strip()
     if not key:
@@ -137,6 +144,11 @@ def main():
     tracked = {k: trip[k] for k in ("depart", "return", "currency")}
     if prices.get("trip") != tracked:  # new dates: old prices don't compare
         prices = {"trip": tracked, "routes": {}}
+
+    if (os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+            and done_today(prices, trip, today)):
+        print("Today's prices are already in, so this backup run has nothing to do.")
+        return
 
     succeeded = 0
     for dest in trip["destinations"]:

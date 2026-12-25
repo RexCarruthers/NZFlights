@@ -23,7 +23,9 @@ a day, saves them, and republishes the page. No computer needs to be on.
    minutes the page is at `https://<your-username>.github.io/<repository-name>/`.
 
 It then runs every day at about 6:17 am Queensland time (7:17 am in Melbourne
-during daylight saving). GitHub sometimes starts scheduled runs late.
+during daylight saving). GitHub sometimes starts scheduled runs late or skips
+them, so there are backup runs at 10:17 am and 2:17 pm. They only search if that
+day's prices are missing.
 
 ## Change the trip
 
@@ -39,5 +41,6 @@ under 250 a month on the free plan.
 | `site/index.html` | The page |
 | `site/trip.json` | Trip details |
 | `site/data/prices.json` | Saved prices, written by the daily run |
+| `site/data/weather.json` | Typical early-May weather, and the location for the live forecast |
 | `scripts/fetch_prices.py` | Gets the prices |
 | `.github/workflows/update-prices.yml` | The daily schedule and publishing |
