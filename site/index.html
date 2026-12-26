@@ -9,17 +9,27 @@
 <style>
 :root {
   color-scheme: light;
-  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
-  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,.10);
-  --good: #006c10; --wash: rgba(11,11,11,.05);
+  --page: #f5f6ef; --surface: #ffffff; --ink: #16241b; --ink-2: #5a675f;
+  --grid: #e4e8df; --axis: #bcc5b9; --border: rgba(22,60,38,.14);
+  --good: #006c10; --wash: rgba(22,60,38,.07); --club: #1d5a3b; --club-2: #216342;
+  --sky: linear-gradient(#a9cfe6, #dcebea 55%, #fbe6c6); --sky-ink: #12291d; --orb: #fff3cf;
+  --far: #93adbd; --rock: #5d6f7c; --rock-2: #46555f; --snow: #ffffff; --tussock: #b59a58;
+  --lake: #4f93ae; --ripple: #a9d3df; --tree1: #dd9a1f; --tree2: #c4631f; --tree3: #ecbd3c;
+  --rough: #3f7a3c; --fair: #6cab4e; --fair-2: #7dba5b; --green: #a3d873; --sand: #f0dfb0;
+  --flag: #d92b2b; --tracer: #12402a;
   --s1: #257de0; --s2: #f47230; --s3: #00b894;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
-    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10);
-    --good: #53c556; --wash: rgba(255,255,255,.07);
+    --page: #0b110d; --surface: #151d18; --ink: #edf2ec; --ink-2: #9aa79e;
+    --grid: #29342d; --axis: #435047; --border: rgba(210,240,220,.12);
+    --good: #53c556; --wash: rgba(210,240,220,.08); --club: #1a4a32; --club-2: #1d5338;
+    --sky: linear-gradient(#0c1626, #22324a 60%, #6a5566); --sky-ink: #f4f1e6; --orb: #f3ead0;
+    --far: #2f3f54; --rock: #273341; --rock-2: #1c2631; --snow: #b9c8d6; --tussock: #4a4330;
+    --lake: #1f3d52; --ripple: #55788c; --tree1: #8a5f1c; --tree2: #74401b; --tree3: #997730;
+    --rough: #1c3d24; --fair: #2c5a31; --fair-2: #336638; --green: #4c8544; --sand: #a3956c;
+    --flag: #e8483f; --tracer: #f4f1e6;
     --s1: #338ced; --s2: #e76624; --s3: #00a888;
   }
 }
@@ -29,9 +39,13 @@ body {
   margin: 0; background: var(--page); color: var(--ink);
   font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; }
-h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; }
-h2 { font-size: 18px; margin: 0; }
+header { background: var(--sky); color: var(--sky-ink); overflow: hidden; }
+.heading { max-width: 1040px; margin: 0 auto; padding: 32px 16px 0; }
+.scene { display: block; width: 100%; height: clamp(190px, 22vw, 480px); }
+main { max-width: 1040px; margin: 0 auto; padding: 0 16px 48px; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+h1 { font-size: 36px; line-height: 1.15; margin: 0 0 6px; }
+h2 { font-size: 21px; line-height: 1.3; margin: 0; }
 h3 { font-size: 16px; margin: 0; display: flex; align-items: center; gap: 8px; }
 p { margin: 0; }
 a { color: inherit; text-underline-offset: 3px; }
@@ -48,7 +62,7 @@ legend { font-size: 14px; color: var(--ink-2); padding: 0; margin-bottom: 4px; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
 .seg span { display: block; padding: 6px 12px; border-radius: 6px; font-size: 14px; white-space: nowrap; }
 .seg label:hover span { background: var(--wash); }
-.seg input:checked + span { background: var(--ink); color: var(--surface); }
+.seg input:checked + span { background: var(--club); color: #fff; }
 .seg input:focus-visible + span { outline: 2px solid var(--s1); outline-offset: 2px; }
 
 .notice { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); }
@@ -56,9 +70,19 @@ legend { font-size: 14px; color: var(--ink-2); padding: 0; margin-bottom: 4px; }
 .tile .value { font-size: 30px; font-weight: 600; line-height: 1.2; margin: 6px 0 4px; }
 .unit { font-size: 14px; font-weight: 400; color: var(--ink-2); white-space: nowrap; }
 .tile.total .value { font-size: 48px; line-height: 1.1; }
+.tile.total { /* mown stripes */
+  color: #fff; border-color: transparent;
+  background: repeating-linear-gradient(115deg, var(--club) 0 34px, var(--club-2) 34px 68px);
+}
+.tile.total .muted { color: #d5e6d9; }
+.tile.total .down { color: #a9e88f; }
 .down { color: var(--good); font-weight: 600; }
 .up { font-weight: 600; }
-.key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; flex: none; }
+.key { /* a pin flag in the city's colour */
+  display: inline-block; width: 14px; height: 16px; flex: none; background: currentColor;
+  clip-path: polygon(0 0, 14% 0, 100% 29%, 14% 58%, 14% 100%, 0 100%);
+}
+.low { display: inline-block; margin: -3px -9px; padding: 2px 8px; border: 1.5px solid var(--good); border-radius: 999px; font-weight: 600; }
 
 .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--ink-2); }
@@ -76,6 +100,7 @@ legend { font-size: 14px; color: var(--ink-2); padding: 0; margin-bottom: 4px; }
 .scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { text-align: left; padding: 8px 16px 8px 0; border-top: 1px solid var(--grid); white-space: nowrap; }
+th:last-child, td:last-child { padding-right: 0; }
 thead th { border-top: 0; color: var(--ink-2); font-weight: 400; }
 .num { font-variant-numeric: tabular-nums; }
 td { vertical-align: top; }
@@ -102,16 +127,44 @@ footer p + p { margin-top: 8px; }
 @media (max-width: 600px) {
   .tiles { grid-template-columns: 1fr; }
   .seg span { padding: 6px 10px; }
+  h1 { font-size: 30px; }
+  .heading { padding-top: 24px; }
+
 }
 </style>
 </head>
 <body>
-<main>
-  <header>
+<header>
+  <div class="heading">
     <h1 id="title">Queenstown golf trip flights</h1>
-    <p class="muted" id="subtitle">Loading prices…</p>
-  </header>
-
+    <p id="subtitle">Loading prices…</p>
+  </div>
+  <!-- The Remarkables, Lake Wakatipu and a green with four balls on it. -->
+  <svg class="scene" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><clipPath id="fairway"><path d="M190,300C400,262 640,238 850,234H1040C930,250 780,268 730,300Z"/></clipPath></defs>
+    <circle cx="1230" cy="46" r="26" fill="var(--orb)"/>
+    <path d="M0,150L60,128L110,134L170,96L205,104L250,70L290,92L330,84L380,118L430,110L490,146L560,160L640,186V190H0Z" fill="var(--far)"/>
+    <path d="M430,186L480,168L520,158L556,132L580,126L610,98L628,102L650,74L664,80L690,52L702,60L716,38L728,48L746,24L758,40L768,27L784,52L800,44L818,68L834,54L852,74L872,58L890,80L910,66L930,86L952,70L970,88L992,72L1012,92L1036,76L1060,96L1084,82L1104,100L1130,84L1156,104L1184,90L1210,108L1240,94L1270,114L1304,100L1340,120L1376,108L1412,128L1450,116L1490,136L1530,126L1570,142L1600,136V190H430Z" fill="var(--rock)"/>
+    <path d="M610,98L628,102L640,164L616,186ZM650,74L664,80L676,142L656,170ZM690,52L702,60L714,122L696,148ZM716,38L728,48L740,110L722,134ZM746,24L758,40L770,102L752,120ZM768,27L784,52L796,114L774,123ZM800,44L818,68L830,130L806,140ZM834,54L852,74L864,136L840,150ZM872,58L890,80L902,142L878,154ZM910,66L930,86L942,148L916,162ZM952,70L970,88L982,150L958,166ZM992,72L1012,92L1024,154L998,168ZM1036,76L1060,96L1072,158L1042,172ZM1084,82L1104,100L1116,162L1090,178ZM1130,84L1156,104L1168,166L1136,180ZM1184,90L1210,108L1222,170L1190,186ZM1240,94L1270,114L1282,176L1246,186ZM1304,100L1340,120L1352,182L1310,186ZM1376,108L1412,128L1424,184L1382,186ZM1450,116L1490,136L1502,184L1456,186ZM1530,126L1570,142L1582,184L1536,186Z" fill="var(--rock-2)"/>
+    <path d="M588,119L610,98L624,101L620,107L613,104L608,112L600,104ZM634,95L650,74L661,79L658,90L653,84L648,100L642,86ZM670,73L690,52L700,58L697,80L693,70L688,94L681,72ZM706,54L716,38L726,46L723,72L719,60L714,91L711,63ZM732,42L746,24L756,37L753,64L749,49L744,85L740,53ZM760,37L768,27L781,47L777,66L771,52L766,86L764,55ZM788,50L800,44L814,63L810,75L803,64L798,92L794,66ZM822,64L834,54L848,70L844,80L837,71L832,95L828,73ZM857,70L872,58L886,76L882,82L875,73L870,95L865,76ZM895,76L910,66L926,82L921,87L913,79L908,98L903,81ZM936,82L952,70L966,84L962,89L955,82L950,99L944,84ZM976,84L992,72L1008,88L1003,90L995,83L990,99L984,85ZM1018,88L1036,76L1055,92L1049,92L1039,86L1034,102L1028,88ZM1066,92L1084,82L1100,96L1095,95L1087,90L1082,102L1076,92ZM1110,96L1130,84L1151,100L1144,96L1133,92L1128,103L1121,93ZM1163,100L1184,90L1205,104L1198,100L1187,96L1182,105L1174,97ZM1218,104L1240,94L1264,110L1256,103L1243,100L1238,108L1230,100ZM1278,110L1304,100L1333,116L1324,109L1307,106L1302,114L1292,106ZM1349,117L1376,108L1405,124L1396,117L1379,114L1374,122L1363,114ZM1422,125L1450,116L1482,132L1472,125L1453,122L1448,130L1437,122ZM1500,134L1530,126L1562,139L1552,135L1533,132L1528,140L1516,132Z" fill="var(--snow)"/>
+    <path d="M400,190C560,160 760,172 980,164S1400,156 1600,166V192H400Z" fill="var(--tussock)"/>
+    <path d="M0,186H1600V240H0Z" fill="var(--lake)"/>
+    <path d="M60,195h150M260,202h90M470,197h170M720,193h90M700,205h210M1010,198h190M1290,194h120M1240,205h90" stroke="var(--ripple)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M0,214C0,192 2,178 4,178S8,192 8,214ZM27,214C27,195 29,182 31,182S35,195 35,214ZM58,215C58,205 62,198 65,198S72,205 72,215ZM62,215C62,206 67,200 72,200S82,206 82,215ZM141,216C141,199 144,188 147,188S153,199 153,216ZM212,217C212,206 216,199 219,199S226,206 226,217ZM283,218C283,198 286,186 288,186S293,198 293,218ZM333,218C333,210 337,205 340,205S347,210 347,218ZM411,219C411,202 414,190 416,190S421,202 421,219ZM510,220C510,202 513,189 516,189S522,202 522,220ZM541,221C541,202 544,190 546,190S551,202 551,221ZM578,221C578,214 584,208 589,208S600,214 600,221ZM1110,220C1110,203 1113,191 1116,191S1122,203 1122,220ZM1226,219C1226,209 1230,203 1233,203S1240,209 1240,219ZM1310,218C1310,201 1312,190 1314,190S1318,201 1318,218ZM1353,217C1353,209 1358,204 1363,204S1373,209 1373,217ZM1417,216C1417,206 1423,199 1428,199S1439,206 1439,216ZM1428,216C1428,209 1433,205 1438,205S1448,209 1448,216ZM1445,216C1445,208 1449,203 1453,203S1461,208 1461,216ZM1469,216C1469,208 1475,204 1480,204S1491,208 1491,216ZM1544,215C1544,206 1549,201 1554,201S1564,206 1564,215ZM1570,214C1570,193 1573,178 1575,178S1580,193 1580,214Z" fill="var(--tree1)"/><path d="M124,216C124,205 130,198 135,198S146,205 146,216ZM181,216C181,209 186,203 191,203S201,209 201,216ZM252,217C252,211 257,206 262,206S272,211 272,217ZM270,217C270,202 272,191 274,191S278,202 278,217ZM295,218C295,209 299,203 303,203S311,209 311,218ZM384,219C384,208 390,201 395,201S406,208 406,219ZM400,219C400,199 403,186 406,186S412,199 412,219ZM548,221C548,210 553,203 558,203S568,210 568,221ZM1082,220C1082,211 1088,205 1093,205S1104,211 1104,220ZM1191,219C1191,212 1196,208 1200,208S1209,212 1209,219ZM1229,219C1229,209 1233,203 1237,203S1245,209 1245,219ZM1286,218C1286,208 1291,201 1296,201S1306,208 1306,218ZM1381,217C1381,199 1383,187 1385,187S1389,199 1389,217ZM1403,216C1403,192 1406,176 1409,176S1415,192 1415,216ZM1503,215C1503,191 1505,175 1507,175S1511,191 1511,215ZM1511,215C1511,207 1516,201 1520,201S1529,207 1529,215ZM1525,215C1525,206 1531,201 1536,201S1547,206 1547,215Z" fill="var(--tree2)"/><path d="M20,214C20,193 22,179 24,179S28,193 28,214ZM36,215C36,207 40,203 44,203S52,207 52,215ZM85,215C85,207 89,202 92,202S99,207 99,215ZM101,215C101,199 104,188 107,188S113,199 113,215ZM110,215C110,198 113,186 115,186S120,198 120,215ZM154,216C154,196 157,183 159,183S164,196 164,216ZM170,216C170,209 174,204 177,204S184,209 184,216ZM192,217C192,207 197,201 201,201S210,207 210,217ZM233,217C233,210 237,205 240,205S247,210 247,217ZM243,217C243,206 248,199 252,199S261,206 261,217ZM320,218C320,199 323,186 325,186S330,199 330,218ZM336,218C336,212 341,207 346,207S356,212 356,218ZM355,218C355,202 358,190 360,190S365,202 365,218ZM366,219C366,211 372,206 377,206S388,211 388,219ZM494,220C494,213 498,208 501,208S508,213 508,220ZM525,221C525,201 527,189 529,189S533,201 533,221ZM570,221C570,199 573,184 575,184S580,199 580,221ZM1056,221C1056,211 1060,205 1064,205S1072,211 1072,221ZM1074,221C1074,200 1077,187 1079,187S1084,200 1084,221ZM1099,220C1099,203 1102,191 1105,191S1111,203 1111,220ZM1181,219C1181,211 1185,205 1189,205S1197,211 1197,219ZM1201,219C1201,209 1206,203 1211,203S1221,209 1221,219ZM1247,218C1247,212 1252,207 1257,207S1267,212 1267,218ZM1258,218C1258,211 1263,206 1268,206S1278,211 1278,218ZM1276,218C1276,210 1281,205 1286,205S1296,210 1296,218ZM1312,218C1312,207 1316,200 1320,200S1328,207 1328,218ZM1335,217C1335,208 1339,201 1343,201S1351,208 1351,217ZM1348,217C1348,194 1351,179 1354,179S1360,194 1360,217ZM1387,217C1387,207 1392,201 1396,201S1405,207 1405,217ZM1456,216C1456,209 1461,205 1465,205S1474,209 1474,216ZM1487,215C1487,193 1489,177 1491,177S1495,193 1495,215ZM1559,214C1559,196 1561,183 1563,183S1567,196 1567,214ZM1590,214C1590,192 1593,177 1596,177S1602,192 1602,214Z" fill="var(--tree3)"/>
+    <path d="M0,214C200,208 420,214 640,222S1100,222 1600,208V300H0Z" fill="var(--rough)"/>
+    <g clip-path="url(#fairway)"><path d="M0,210H1200V300H0Z" fill="var(--fair)"/><path d="M120,310L380,215H410L165,310ZM210,310L470,215H500L255,310ZM300,310L560,215H590L345,310ZM390,310L650,215H680L435,310ZM480,310L740,215H770L525,310ZM570,310L830,215H860L615,310ZM660,310L920,215H950L705,310ZM750,310L1010,215H1040L795,310ZM840,310L1100,215H1130L885,310ZM930,310L1190,215H1220L975,310Z" fill="var(--fair-2)"/></g>
+    <path d="M735,252c14,-9 50,-10 66,-3s2,11 -28,11s-50,-1 -38,-8ZM1062,254c18,-10 62,-9 74,-1s-8,12 -40,11s-46,-3 -34,-10Z" fill="var(--sand)"/>
+    <ellipse cx="935" cy="247" rx="118" ry="14" fill="var(--green)"/>
+    <ellipse cx="950" cy="246" rx="5" ry="1.8" fill="#10261a"/>
+    <path d="M950,246L1004,251" stroke="#10261a" stroke-opacity=".3" stroke-width="2"/>
+    <path d="M950,246V152" stroke="#f7f4ea" stroke-width="2.5"/>
+    <path d="M951,152L994,165L951,179Z" fill="var(--flag)"/>
+    <g fill="#fff"><circle cx="897" cy="246" r="3"/><circle cx="921" cy="252" r="3"/><circle cx="975" cy="253" r="3"/><circle cx="1001" cy="244" r="3"/></g>
+    <path d="M250,284C290,170 390,62 540,50" fill="none" stroke="var(--tracer)" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>
+    <path d="M0,-13L2.2,-8V-3L13,4.5V7L2.2,3.8L1.6,9L5,11.6V13.2L0,12L-5,13.2V11.6L-1.6,9L-2.2,3.8L-13,7V4.5L-2.2,-3V-8Z" transform="translate(560 49) rotate(86)" fill="var(--tracer)"/>
+  </svg>
+</header>
+<main>
   <div class="filters" id="filters" hidden>
     <fieldset id="dest-set"><legend>Flying to</legend><div class="seg" id="f-dest"></div></fieldset>
     <fieldset><legend>Outbound flight</legend><div class="seg" id="f-fare"></div></fieldset>
@@ -139,7 +192,7 @@ footer p + p { margin-top: 8px; }
 
     <section class="card">
       <details>
-        <summary>Price on each day</summary>
+        <summary>Scorecard: the price on each day</summary>
         <div class="scroll" id="history"></div>
       </details>
     </section>
@@ -185,7 +238,7 @@ const fmtDate = (d, opts) => new Date(typeof d === "number" ? d : toMs(d))
 const shortDate = d => fmtDate(d, { day: "numeric", month: "short" }).replace(/ /g, "\u00a0");
 const money = n => n == null ? "–" : "$" + n.toLocaleString("en-AU");
 const color = i => `var(--s${i + 1})`;
-const key = i => el("span", { className: "key", style: `background:${color(i)}` });
+const key = i => el("span", { className: "key", style: `color:${color(i)}` });
 const routeOf = o => prices.routes?.[`${o.code}-${state.dest}`] || {};
 
 // One {d, p} point per day: the cheapest fare with a checked bag.
@@ -400,8 +453,12 @@ function drawOptions() {
 function drawHistory(all) {
   const maps = all.map(s => new Map(s.map(p => [p.d, p.p])));
   const days = [...new Set(all.flat().map(p => p.d))].sort().reverse();
+  // Circle each city's lowest price, the way a birdie is circled on a scorecard.
+  const lows = maps.map(m => new Set(m.values()).size > 1 ? Math.min(...m.values()) : null);
+  const cell = (p, low) => p != null && p === low ? el("span", { className: "low" }, money(p)) : money(p);
   $("history").replaceChildren(table(["Date", ...trip.origins.map(o => o.city)],
-    days.map(d => [fmtDate(d, { day: "numeric", month: "short", year: "numeric" }), ...maps.map(m => money(m.get(d)))])));
+    days.map(d => [shortDate(d), ...maps.map((m, i) => cell(m.get(d), lows[i]))])),
+    lows.some(l => l != null) ? el("p", { className: "small muted" }, "Circled prices are the lowest so far, like a birdie on a scorecard.") : "");
 }
 
 function draw() {
