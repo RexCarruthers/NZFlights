@@ -3,6 +3,7 @@
 Runs daily from .github/workflows/update-prices.yml. Uses only the standard
 library. Needs a SerpApi key in the SERPAPI_KEY environment variable.
 Each run uses one search per route (origins x destinations in trip.json).
+Only flights that land on the departure date count.
 Return flights and checked bag fares take extra searches, so those are looked up
 less often and only with searches the daily price checks won't need.
 """
@@ -107,7 +108,6 @@ def bag_cost(option, route, trip):
     own charge from "bags" in trip.json."""
     same = [t for t in route.get("trips", [])
             if t["out"]["airline"] == option["airline"] and t.get("bags")]
-    same.sort(key=lambda t: t["out"]["sameDay"] != option["sameDay"])
     resold = None
     if same:
         bags, looked_up = same[0]["bags"], same[0]["back"]["price"]
@@ -145,18 +145,15 @@ def add_bags(route, options, trip, today):
         priced.append({**option, "bag": bag,
                        "total": option["price"] + bag["cost"] if bag else None})
     priced.sort(key=by_total)
-    same_day = [o for o in priced if o["sameDay"]]
 
-    # Always include the cheapest direct flight and some that arrive the same day.
+    # Always include the cheapest direct flight.
     keep = [o for o in priced if not o["via"]][:1]
-    keep += [o for o in same_day if o not in keep][:3]
     keep += [o for o in priced if o not in keep][: MAX_OPTIONS - len(keep)]
     route["options"] = [o for o in priced if o in keep]
 
     for point in route["history"]:
         if point["d"] == today:
-            point["anyBag"] = priced[0]["total"]
-            point["dayBag"] = same_day[0]["total"] if same_day else None
+            point["dayBag"] = priced[0]["total"] if priced else None
     for t in route.get("trips", []):
         t["bag"] = bag_cost(t["out"], route, trip)
         fare = t.get("fare", t["back"]["price"])
@@ -168,13 +165,15 @@ def update_route(route, data, trip, today):
     options, tokens = parse_options(data, trip["depart"])
     if not options:
         raise RuntimeError("no priced flights returned")
-    same_day = [o for o in options if o["sameDay"]]
+    # Everyone has to be there on the departure date, so skip overnight flights.
+    landing = [p for p in zip(options, tokens) if p[0]["sameDay"]]
+    options, tokens = [p[0] for p in landing], [p[1] for p in landing]
+    route["trips"] = [t for t in route.get("trips", []) if t["out"]["sameDay"]]
 
     history = [h for h in route.get("history", []) if h["d"] != today]
     history.append({
         "d": today,
-        "any": options[0]["price"],
-        "day": same_day[0]["price"] if same_day else None,
+        "day": options[0]["price"] if options else None,
     })
     history.sort(key=lambda h: h["d"])
 
@@ -199,30 +198,21 @@ def update_route(route, data, trip, today):
     return options, pick_trips(options, tokens, route, trip)
 
 
-def trip_key(option):
-    return option["airline"], option["sameDay"]
-
-
 def pick_trips(options, tokens, route, trip):
     """Choose the outbound flights to find a return for, by price with a checked
-    bag: the cheapest that arrives the same day, the cheapest direct flight, then
-    each other airline's cheapest. Flights landing the next day are added if one
-    is cheapest overall or there would be nothing else to compare."""
+    bag: the cheapest, the cheapest direct flight, then each other airline's
+    cheapest."""
     def rank(pair):
         bag = bag_cost(pair[0], route, trip)
         total = pair[0]["price"] + bag["cost"] if bag else None
         return by_total({**pair[0], "total": total})
 
     pairs = sorted((p for p in zip(options, tokens) if p[1]), key=rank)
-    same_day = [p for p in pairs if p[0]["sameDay"]]
-    direct = [p for p in same_day if not p[0]["via"]][:1]
+    direct = [p for p in pairs if not p[0]["via"]][:1]
     picks = {}
-    for option, token in same_day[:1] + direct + same_day[1:]:
+    for option, token in pairs[:1] + direct + pairs[1:]:
         if len(picks) < MAX_AIRLINES:
-            picks.setdefault(trip_key(option), (option, token))
-    for option, token in pairs:
-        if not option["sameDay"] and (option is pairs[0][0] or len(picks) < 2):
-            picks.setdefault(trip_key(option), (option, token))
+            picks.setdefault(option["airline"], (option, token))
     return list(picks.values())
 
 
@@ -271,12 +261,12 @@ def update_trips(picked, trip, key, today):
     airlines, then the biggest fare changes, then the oldest."""
     jobs = []
     for origin, dest, route, _, picks in picked:
-        old = {trip_key(t["out"]): t for t in route.get("trips", [])}
-        current = {trip_key(option) for option, _ in picks}
+        old = {t["out"]["airline"]: t for t in route.get("trips", [])}
+        current = {option["airline"] for option, _ in picks}
         route["trips"] = [t for name, t in old.items() if name in current
                           or days_since(t["checked"], today) < OTHER_DAYS]
         for i, (option, token) in enumerate(picks):
-            last = old.get(trip_key(option))
+            last = old.get(option["airline"])
             if last and all(last["out"][k] == option[k]
                             for k in ("leaves", "arrives", "via")):
                 # Same flight, so today's fare is known without a lookup.
@@ -325,7 +315,7 @@ def update_trips(picked, trip, key, today):
         except (RuntimeError, KeyError, TypeError) as e:
             print(f"::warning::{name} bags: {str(e).replace(key, '***')}")
         route["trips"] = [t for t in route["trips"]
-                          if trip_key(t["out"]) != trip_key(option)]
+                          if t["out"]["airline"] != option["airline"]]
         route["trips"].append({"checked": today, "fareDate": today,
                                "fare": backs[0]["price"], "out": option,
                                "back": backs[0], "bags": bags})
@@ -379,8 +369,7 @@ def main():
                 options, picks = update_route(route, data, trip, today)
                 picked.append((origin["code"], dest["code"], route, options, picks))
                 latest = route["history"][-1]
-                print(f"{name}: with a bag, cheapest {latest['anyBag']}, "
-                      f"same-day {latest['dayBag']}")
+                print(f"{name}: cheapest with a bag {latest['dayBag']}")
             except (RuntimeError, KeyError, TypeError) as e:
                 message = str(e).replace(key, "***")
                 route["error"] = message

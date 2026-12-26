@@ -84,7 +84,7 @@ legend { font-size: 14px; color: var(--ink-2); padding: 0; margin-bottom: 4px; }
 }
 .low { display: inline-block; margin: -3px -9px; padding: 2px 8px; border: 1.5px solid var(--good); border-radius: 999px; font-weight: 600; }
 
-.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.chart-head { margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--ink-2); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 #plot { position: relative; margin-top: 12px; }
@@ -166,9 +166,7 @@ footer p + p { margin-top: 8px; }
 </header>
 <main>
   <div class="filters" id="filters" hidden>
-    <fieldset id="dest-set"><legend>Flying to</legend><div class="seg" id="f-dest"></div></fieldset>
-    <fieldset><legend>Outbound flight</legend><div class="seg" id="f-fare"></div></fieldset>
-    <fieldset><legend>Chart shows</legend><div class="seg" id="f-range"></div></fieldset>
+    <fieldset><legend>Flying to</legend><div class="seg" id="f-dest"></div></fieldset>
   </div>
 
   <p class="notice" id="notice" role="status" hidden></p>
@@ -186,6 +184,7 @@ footer p + p { margin-top: 8px; }
         <h2>Return fare per person, with a checked bag</h2>
         <div class="legend" id="legend"></div>
       </div>
+      <fieldset><legend>Chart shows</legend><div class="seg" id="f-range"></div></fieldset>
       <div id="plot"></div>
       <p class="muted small" id="chart-note"></p>
     </section>
@@ -205,6 +204,7 @@ footer p + p { margin-top: 8px; }
   </section>
 
   <footer class="muted small">
+    <p id="dates-note"></p>
     <p>Every price is a return economy fare for one adult plus one checked bag each way. Fares come from Google Flights.</p>
     <p id="bag-note"></p>
     <p>Return flights and bag costs are looked up every few days, or sooner if a fare changes. Check the final price and bag weight limit with the airline before you book.</p>
@@ -215,7 +215,7 @@ footer p + p { margin-top: 8px; }
 "use strict";
 const $ = id => document.getElementById(id);
 const DAY = 86400000;
-const state = { dest: null, fare: "day", range: "all" };
+const state = { dest: null, range: "all" };
 let trip, prices;
 
 // Everything from the data files goes in as text, never as HTML.
@@ -243,13 +243,13 @@ const routeOf = o => prices.routes?.[`${o.code}-${state.dest}`] || {};
 
 // One {d, p} point per day: the cheapest fare with a checked bag.
 function series(origin) {
-  return (routeOf(origin).history || []).map(h => ({ d: h.d, p: h[state.fare + "Bag"] }))
+  return (routeOf(origin).history || []).map(h => ({ d: h.d, p: h.dayBag }))
     .filter(x => x.p != null).sort((a, b) => a.d < b.d ? -1 : 1);
 }
 
 // The price at the latest check, or null when that check found none.
 function current(origin) {
-  return routeOf(origin).history?.at(-1)?.[state.fare + "Bag"] ?? null;
+  return routeOf(origin).history?.at(-1)?.dayBag ?? null;
 }
 
 function totals(all) {
@@ -402,6 +402,7 @@ function leg(f, date) {
   return twoLines(`${clock(f.leaves)} to ${clock(f.arrives)}${landed === date ? "" : `, ${shortDate(landed)}`}`,
     `${stops(f)}, ${length(f.minutes)}`);
 }
+const landsOnDay = f => f.arrives.slice(0, 10) === trip.depart;
 const sameFlight = (a, b) => a.airline === b.airline && a.leaves === b.leaves && a.arrives === b.arrives;
 
 // How a price is made up: [fare, bag].
@@ -416,8 +417,8 @@ function drawOptions() {
   const day = { weekday: "short", day: "numeric", month: "short" };
   const going = `Going ${fmtDate(trip.depart, day)}`, home = `Coming home ${fmtDate(trip.return, day)}`;
   $("options").replaceChildren(...trip.origins.map((o, i) => {
-    const route = routeOf(o), trips = route.trips || [];
-    const best = (route.options || []).find(f => state.fare === "any" || f.sameDay);
+    const route = routeOf(o), trips = (route.trips || []).filter(t => landsOnDay(t.out));
+    const best = (route.options || []).find(landsOnDay);
     const bestTrip = best && trips.find(t => sameFlight(t.out, best));
     const others = trips.filter(t => t !== bestTrip).sort((a, b) => (a.total == null) - (b.total == null) || priceOf(a) - priceOf(b));
     const url = "https://www.google.com/travel/flights?" + new URLSearchParams({
@@ -437,7 +438,7 @@ function drawOptions() {
           el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, "Search on Google Flights"))),
       route.error ? el("p", { className: "small muted" },
         route.checked ? `The latest check failed. These are from ${shortDate(route.checked)}.` : "No prices found yet for this route.") : null,
-      best ? summary() : route.checked ? el("p", { className: "muted" }, "No flights arrive the same day. Try “Cheapest overall”.") : null,
+      best ? summary() : route.checked ? el("p", { className: "muted" }, `No flights land on ${shortDate(trip.depart)} at the moment.`) : null,
       others.length ? el("details", {},
         el("summary", {}, `${others.length} other ${others.length === 1 ? "option" : "options"} from ${o.city}`),
         el("div", { className: "scroll" }, table(["With a bag", "Airline", going, home, "Made up of"],
@@ -573,14 +574,14 @@ async function load(path) {
 
   state.dest = trip.destinations[0].code;
   segment("f-dest", "dest", trip.destinations.map(d => [d.code, d.city]));
-  $("dest-set").hidden = trip.destinations.length < 2; // nothing to choose between
-  segment("f-fare", "fare", [["day", "Arrives same day"], ["any", "Cheapest overall"]]);
   segment("f-range", "range", [["all", "All"], [30, "30 days"], [7, "7 days"]]);
+  $("dates-note").textContent = `Only flights that land on ${shortDate(trip.depart)} and leave on ${shortDate(trip.return)} are shown.`;
   $("bag-note").textContent = Object.entries(trip.bags || {}).flatMap(([airline, b]) => [
     b.estimate ? `${airline}'s bag cost is an estimate (${money(b.eachWay)} each way) because it only shows the price while you book.` : "",
     b.golfEachWay ? `${airline} also charges ${money(b.golfEachWay)} each way for a golf bag over 1 metre long, which isn't in these prices.` : ""
   ]).filter(Boolean).join(" ");
-  $("filters").hidden = $("content").hidden = false;
+  $("filters").hidden = trip.destinations.length < 2; // nothing to choose between
+  $("content").hidden = false;
   draw();
   let width = $("plot").clientWidth;
   new ResizeObserver(() => {

@@ -30,7 +30,8 @@ day's prices are missing.
 
 ## Change the trip
 
-Edit `site/trip.json` for the dates, cities, or number of people. Changing the
+Edit `site/trip.json` for the dates, cities, or number of people. Only flights
+that land on the `depart` date and leave on the `return` date count. Changing the
 dates or currency starts a new price history at the next check. Each extra city
 or destination adds searches: departure cities x destinations x 31 must stay
 under 250 a month on the free plan.
