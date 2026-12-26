@@ -25,8 +25,8 @@ AEST = timezone(timedelta(hours=10))
 MAX_OPTIONS = 6
 
 MAX_AIRLINES = 4        # airlines per route to find a return flight for
-HEADLINE_DAYS = 3       # recheck the cheapest trip this often, or if it changes
-OTHER_DAYS = 7          # recheck the other airlines' trips this often
+HEADLINE_DAYS = 3       # recheck the cheapest trip at least this often
+OTHER_DAYS = 7          # recheck the other airlines' trips at least this often
 SPARE_SEARCHES = 10     # left alone, for running the workflow by hand
 EXTRAS_SECONDS = 12 * 60
 
@@ -140,16 +140,25 @@ def update_route(route, data, trip, today):
     return pick_trips(options, tokens)
 
 
+def trip_key(option):
+    return option["airline"], option["sameDay"]
+
+
 def pick_trips(options, tokens):
-    """Choose one outbound flight per airline: the cheapest trip first, then the
-    cheapest direct flight, then each other airline's cheapest."""
-    pairs = [p for p in zip(options, tokens) if p[0]["sameDay"]]
-    pairs = pairs or list(zip(options, tokens))
-    direct = [p for p in pairs if not p[0]["via"]][:1]
+    """Choose the outbound flights to find a return for: the cheapest that
+    arrives the same day, the cheapest direct flight, then each other airline's
+    cheapest. Flights landing the next day are added if one is cheapest overall
+    or there would be nothing else to compare."""
+    pairs = [p for p in zip(options, tokens) if p[1]]
+    same_day = [p for p in pairs if p[0]["sameDay"]]
+    direct = [p for p in same_day if not p[0]["via"]][:1]
     picks = {}
-    for option, token in pairs[:1] + direct + pairs[1:]:
-        if token and len(picks) < MAX_AIRLINES:
-            picks.setdefault(option["airline"], (option, token))
+    for option, token in same_day[:1] + direct + same_day[1:]:
+        if len(picks) < MAX_AIRLINES:
+            picks.setdefault(trip_key(option), (option, token))
+    for option, token in pairs:
+        if not option["sameDay"] and (option is pairs[0][0] or len(picks) < 2):
+            picks.setdefault(trip_key(option), (option, token))
     return list(picks.values())
 
 
@@ -183,36 +192,55 @@ def days_since(date, today):
 
 
 def spare_searches(trip, key, today):
-    """Searches left this month beyond what the daily price checks need."""
+    """Searches left this month beyond what the daily price checks need, and
+    the number of days they have to last."""
     account = get_json("account.json", {"api_key": key})
     left = account["total_searches_left"]
     renews = account.get("plan_renewal_date")
     days = max(0, -days_since(renews, today)) if renews else 31
     daily = len(trip["origins"]) * len(trip["destinations"])
-    return left - days * daily - SPARE_SEARCHES
+    return left - days * daily - SPARE_SEARCHES, max(days, 1)
 
 
 def update_trips(picked, trip, key, today):
-    """Look up return flights and bag fares, most useful and most dated first."""
+    """Look up return flights and bag fares: the cheapest trips first, then new
+    airlines, then the biggest fare changes, then the oldest."""
     jobs = []
     for origin, dest, route, picks in picked:
-        old = {t["out"]["airline"]: t for t in route.get("trips", [])}
-        current = {option["airline"] for option, _ in picks}
+        old = {trip_key(t["out"]): t for t in route.get("trips", [])}
+        current = {trip_key(option) for option, _ in picks}
         route["trips"] = [t for name, t in old.items() if name in current
                           or days_since(t["checked"], today) < OTHER_DAYS]
         for i, (option, token) in enumerate(picks):
-            last = old.get(option["airline"])
+            last = old.get(trip_key(option))
+            if last and all(last["out"][k] == option[k]
+                            for k in ("leaves", "arrives", "via")):
+                # Same flight, so today's fare is known without a lookup.
+                last.update(fare=option["price"], fareDate=today)
             age = days_since(last["checked"], today) if last else 999
+            moved = abs(last["out"]["price"] - option["price"]) if last else 0
             changed = bool(last) and last["out"] != option
-            if age >= OTHER_DAYS or (i == 0 and (changed or age >= HEADLINE_DAYS)):
-                jobs.append((i > 0, -age, len(jobs), origin, dest, route, option, token))
+            if i == 0 and (changed or age >= HEADLINE_DAYS):
+                rank = 0
+            elif not last:
+                rank = 1
+            elif changed or age >= OTHER_DAYS:
+                rank = 2
+            else:
+                continue
+            jobs.append(((rank, -moved, -age, len(jobs)),
+                         origin, dest, route, option, token))
     if not jobs:
         return
-    spare = spare_searches(trip, key, today)
+    spare, days = spare_searches(trip, key, today)
+    # Each lookup is two searches. Rechecks are paced to last the month.
+    rechecks = max(1, round(spare / days / 2))
     print(f"{len(jobs)} return trips to look up, {max(0, spare)} spare searches")
     started = time.monotonic()
-    for *_, origin, dest, route, option, token in sorted(jobs, key=lambda j: j[:3]):
-        if spare < 2 or time.monotonic() - started > EXTRAS_SECONDS:
+    for order, origin, dest, route, option, token in sorted(jobs, key=lambda j: j[0]):
+        if order[0] == 2:
+            rechecks -= 1
+        if spare < 2 or rechecks < 0 or time.monotonic() - started > EXTRAS_SECONDS:
             print("Leaving the rest for another day.")
             break
         name = f"{origin}-{dest} {option['airline']}"
@@ -233,10 +261,10 @@ def update_trips(picked, trip, key, today):
         except (RuntimeError, KeyError, TypeError) as e:
             print(f"::warning::{name} bags: {str(e).replace(key, '***')}")
         route["trips"] = [t for t in route["trips"]
-                          if t["out"]["airline"] != option["airline"]]
-        route["trips"].append({"checked": today, "out": option,
+                          if trip_key(t["out"]) != trip_key(option)]
+        route["trips"].append({"checked": today, "fareDate": today,
+                               "fare": backs[0]["price"], "out": option,
                                "back": backs[0], "bags": bags})
-        route["trips"].sort(key=lambda t: t["back"]["price"])
         print(f"{name}: {backs[0]['price']}, bags {bags}")
 
 
