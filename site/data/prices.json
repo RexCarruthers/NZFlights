@@ -208,11 +208,11 @@
      "sameDay": false
     },
     {
-     "price": 1182,
-     "airline": "Virgin Australia",
-     "leaves": "2027-05-02 17:30",
-     "arrives": "2027-05-03 13:30",
-     "minutes": 1080,
+     "price": 1149,
+     "airline": "Qantas",
+     "leaves": "2027-05-02 17:00",
+     "arrives": "2027-05-03 14:30",
+     "minutes": 1170,
      "via": [
       "BNE",
       "SYD"
@@ -220,11 +220,11 @@
      "sameDay": false
     },
     {
-     "price": 1182,
-     "airline": "Virgin Australia",
-     "leaves": "2027-05-02 15:30",
-     "arrives": "2027-05-03 13:30",
-     "minutes": 1200,
+     "price": 1149,
+     "airline": "Qantas",
+     "leaves": "2027-05-02 13:00",
+     "arrives": "2027-05-03 14:30",
+     "minutes": 1410,
      "via": [
       "BNE",
       "SYD"
@@ -232,11 +232,11 @@
      "sameDay": false
     },
     {
-     "price": 1182,
-     "airline": "Virgin Australia",
-     "leaves": "2027-05-02 13:05",
-     "arrives": "2027-05-03 13:30",
-     "minutes": 1345,
+     "price": 1149,
+     "airline": "Qantas",
+     "leaves": "2027-05-02 10:10",
+     "arrives": "2027-05-03 14:30",
+     "minutes": 1580,
      "via": [
       "BNE",
       "SYD"
@@ -244,11 +244,11 @@
      "sameDay": false
     },
     {
-     "price": 1182,
-     "airline": "Virgin Australia",
-     "leaves": "2027-05-02 11:25",
-     "arrives": "2027-05-03 13:30",
-     "minutes": 1445,
+     "price": 1163,
+     "airline": "Qantas",
+     "leaves": "2027-05-02 19:20",
+     "arrives": "2027-05-03 21:15",
+     "minutes": 1435,
      "via": [
       "BNE",
       "SYD"
@@ -293,6 +293,46 @@
        "seller": "Virgin Australia",
        "price": 1066,
        "fee": null
+      },
+      "included": null
+     },
+     "fare": 1066,
+     "fareDate": "2026-12-26"
+    },
+    {
+     "checked": "2026-12-26",
+     "fareDate": "2026-12-26",
+     "fare": 1145,
+     "out": {
+      "price": 1145,
+      "airline": "Qantas, Air New Zealand",
+      "leaves": "2027-05-02 13:00",
+      "arrives": "2027-05-03 08:25",
+      "minutes": 1045,
+      "via": [
+       "BNE",
+       "CHC"
+      ],
+      "sameDay": false
+     },
+     "back": {
+      "price": 1145,
+      "airline": "Air New Zealand, Qantas",
+      "leaves": "2027-05-07 12:40",
+      "arrives": "2027-05-08 12:20",
+      "minutes": 1540,
+      "via": [
+       "CHC",
+       "BNE"
+      ],
+      "sameDay": false
+     },
+     "bags": {
+      "cheapest": {
+       "name": null,
+       "seller": "Air New Zealand",
+       "price": 1145,
+       "fee": 60
       },
       "included": null
      }
@@ -677,7 +717,9 @@
        "fee": null
       },
       "included": null
-     }
+     },
+     "fare": 771,
+     "fareDate": "2026-12-26"
     },
     {
      "checked": "2026-12-25",
@@ -711,25 +753,31 @@
        "fee": 60
       },
       "included": null
-     }
+     },
+     "fare": 789,
+     "fareDate": "2026-12-26"
     },
     {
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
+     "fareDate": "2026-12-26",
+     "fare": 698,
      "out": {
-      "price": 849,
-      "airline": "Virgin Australia",
-      "leaves": "2027-05-02 09:55",
-      "arrives": "2027-05-02 15:40",
-      "minutes": 225,
-      "via": [],
-      "sameDay": true
+      "price": 698,
+      "airline": "Jetstar",
+      "leaves": "2027-05-02 20:45",
+      "arrives": "2027-05-03 11:10",
+      "minutes": 745,
+      "via": [
+       "SYD"
+      ],
+      "sameDay": false
      },
      "back": {
-      "price": 849,
-      "airline": "Virgin Australia",
-      "leaves": "2027-05-07 14:25",
-      "arrives": "2027-05-07 19:35",
-      "minutes": 430,
+      "price": 698,
+      "airline": "Qantas",
+      "leaves": "2027-05-07 15:25",
+      "arrives": "2027-05-07 20:20",
+      "minutes": 415,
       "via": [
        "SYD"
       ],
@@ -737,23 +785,20 @@
      },
      "bags": {
       "cheapest": {
-       "name": "Lite",
-       "seller": "Virgin Australia",
-       "price": 849,
+       "name": null,
+       "seller": "Jetstar, BYOjet",
+       "price": 688,
        "fee": null
       },
-      "included": {
-       "name": "Choice",
-       "seller": "Virgin Australia",
-       "price": 919,
-       "fee": 0
-      }
+      "included": null
      }
     },
     {
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
+     "fareDate": "2026-12-26",
+     "fare": 810,
      "out": {
-      "price": 960,
+      "price": 810,
       "airline": "Qantas",
       "leaves": "2027-05-02 10:05",
       "arrives": "2027-05-02 15:35",
@@ -762,7 +807,7 @@
       "sameDay": true
      },
      "back": {
-      "price": 960,
+      "price": 810,
       "airline": "Qantas",
       "leaves": "2027-05-07 15:25",
       "arrives": "2027-05-07 20:20",
@@ -776,13 +821,54 @@
       "cheapest": {
        "name": "Economy Sale",
        "seller": "Qantas",
-       "price": 960,
+       "price": 810,
        "fee": 0
       },
       "included": {
        "name": "Economy Sale",
        "seller": "Qantas",
-       "price": 960,
+       "price": 810,
+       "fee": 0
+      }
+     }
+    },
+    {
+     "checked": "2026-12-26",
+     "fareDate": "2026-12-26",
+     "fare": 839,
+     "out": {
+      "price": 839,
+      "airline": "Virgin Australia",
+      "leaves": "2027-05-02 07:40",
+      "arrives": "2027-05-02 16:45",
+      "minutes": 425,
+      "via": [
+       "MEL"
+      ],
+      "sameDay": true
+     },
+     "back": {
+      "price": 839,
+      "airline": "Virgin Australia",
+      "leaves": "2027-05-07 14:25",
+      "arrives": "2027-05-07 19:35",
+      "minutes": 430,
+      "via": [
+       "SYD"
+      ],
+      "sameDay": true
+     },
+     "bags": {
+      "cheapest": {
+       "name": "Lite",
+       "seller": "Virgin Australia",
+       "price": 839,
+       "fee": null
+      },
+      "included": {
+       "name": "Choice",
+       "seller": "Virgin Australia",
+       "price": 909,
        "fee": 0
       }
      }
@@ -1166,7 +1252,9 @@
        "price": 836,
        "fee": 0
       }
-     }
+     },
+     "fare": 590,
+     "fareDate": "2026-12-26"
     },
     {
      "checked": "2026-12-25",
@@ -1203,7 +1291,9 @@
        "price": 775,
        "fee": 0
       }
-     }
+     },
+     "fare": 705,
+     "fareDate": "2026-12-26"
     },
     {
      "checked": "2026-12-25",
@@ -1235,7 +1325,9 @@
        "fee": 60
       },
       "included": null
-     }
+     },
+     "fare": 740,
+     "fareDate": "2026-12-26"
     },
     {
      "checked": "2026-12-25",
@@ -1270,10 +1362,12 @@
        "price": 836,
        "fee": 0
       }
-     }
+     },
+     "fare": 836,
+     "fareDate": "2026-12-26"
     }
    ]
   }
  },
- "updated": "2026-12-26T10:11+10:00"
+ "updated": "2026-12-26T11:17+10:00"
 }
