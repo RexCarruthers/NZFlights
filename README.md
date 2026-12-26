@@ -45,3 +45,12 @@ under 250 a month on the free plan.
 | `site/data/weather.json` | Typical early-May weather, and the location for the live forecast |
 | `scripts/fetch_prices.py` | Gets the prices |
 | `.github/workflows/update-prices.yml` | The daily schedule and publishing |
+
+## Bag costs
+
+Every price on the page includes one checked bag each way. The page uses the bag
+cost Google shows for a flight when there is one. Otherwise it uses `eachWay` for
+that airline under `bags` in `site/trip.json`, in Australian dollars per person.
+
+Jetstar's figure is an estimate. Once you see the real price while booking, change
+its `eachWay`, set `estimate` to `false`, push, and run the workflow.

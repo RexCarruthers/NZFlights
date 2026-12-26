@@ -124,13 +124,13 @@ footer p + p { margin-top: 8px; }
     <section class="tiles" id="tiles" aria-label="Latest prices"></section>
 
     <section>
-      <h2>Cheapest flights from each city</h2>
+      <h2>Cheapest flights from each city, with a checked bag</h2>
       <div id="options"></div>
     </section>
 
     <section class="card">
       <div class="chart-head">
-        <h2>Return fare per person</h2>
+        <h2>Return fare per person, with a checked bag</h2>
         <div class="legend" id="legend"></div>
       </div>
       <div id="plot"></div>
@@ -152,8 +152,9 @@ footer p + p { margin-top: 8px; }
   </section>
 
   <footer class="muted small">
-    <p>Prices are return fares for one adult in economy, from Google Flights.</p>
-    <p>Return flights and bag fares are looked up every few days, or sooner if a fare changes. Check the airline's weight limit for golf clubs before you book.</p>
+    <p>Every price is a return economy fare for one adult plus one checked bag each way. Fares come from Google Flights.</p>
+    <p id="bag-note"></p>
+    <p>Return flights and bag costs are looked up every few days, or sooner if a fare changes. Check the final price and bag weight limit with the airline before you book.</p>
   </footer>
 </main>
 
@@ -187,17 +188,15 @@ const color = i => `var(--s${i + 1})`;
 const key = i => el("span", { className: "key", style: `background:${color(i)}` });
 const routeOf = o => prices.routes?.[`${o.code}-${state.dest}`] || {};
 
-// One {d, p} point per day. Google's history fills days before our own checks.
+// One {d, p} point per day: the cheapest fare with a checked bag.
 function series(origin) {
-  const route = routeOf(origin), byDay = new Map();
-  if (state.fare === "any") for (const [d, p] of route.google || []) byDay.set(d, p);
-  for (const h of route.history || []) if (h[state.fare] != null) byDay.set(h.d, h[state.fare]);
-  return [...byDay].map(([d, p]) => ({ d, p })).sort((a, b) => a.d < b.d ? -1 : 1);
+  return (routeOf(origin).history || []).map(h => ({ d: h.d, p: h[state.fare + "Bag"] }))
+    .filter(x => x.p != null).sort((a, b) => a.d < b.d ? -1 : 1);
 }
 
-// The fare at the latest check, or null when that check found none.
+// The price at the latest check, or null when that check found none.
 function current(origin) {
-  return routeOf(origin).history?.at(-1)?.[state.fare] ?? null;
+  return routeOf(origin).history?.at(-1)?.[state.fare + "Bag"] ?? null;
 }
 
 function totals(all) {
@@ -259,11 +258,8 @@ function drawChart(all) {
   const shown = all.map(s => s.filter(x => toMs(x.d) >= from));
   const flat = shown.flat();
   $("legend").replaceChildren(...trip.origins.map((o, i) => el("span", {}, key(i), o.city)));
-  const firstCheck = trip.origins.map(o => routeOf(o).history?.[0]?.d).filter(Boolean).sort()[0];
-  $("chart-note").textContent = !flat.length ? ""
-    : state.fare === "any" && flat.some(x => x.d < firstCheck)
-      ? `Prices before ${shortDate(firstCheck)} come from Google's price history.`
-      : flat.every(x => x.d === flat[0].d) ? "The lines build up as each day's prices come in." : "";
+  $("chart-note").textContent = flat.length && flat.every(x => x.d === flat[0].d)
+    ? "The lines build up as each day's prices come in." : "";
   if (!flat.length) {
     plot.replaceChildren(el("p", { className: "muted" }, "No prices to chart for this choice yet."));
     return;
@@ -353,21 +349,15 @@ function leg(f, date) {
   return twoLines(`${clock(f.leaves)} to ${clock(f.arrives)}${landed === date ? "" : `, ${shortDate(landed)}`}`,
     `${stops(f)}, ${length(f.minutes)}`);
 }
-const fareOf = t => t.fare ?? t.back.price;
 const sameFlight = (a, b) => a.airline === b.airline && a.leaves === b.leaves && a.arrives === b.arrives;
 
-// What a checked bag does to the price: [main text, smaller text below].
-function bagText(t, fare) {
-  const bags = t?.bags;
-  if (!bags) return ["Not known yet", ""];
-  const old = fare !== t.back.price ? ` on ${shortDate(t.checked)}` : ""; // the fare has moved since
-  if (bags.included) {
-    if (!old && bags.included.price <= fare) return ["Included", bags.included.name || ""];
-    const seller = bags.included.seller !== t.out.airline ? `from ${bags.included.seller}` : "";
-    return [money(bags.included.price) + old, [bags.included.name, seller].filter(Boolean).join(" ")];
-  }
-  return bags.cheapest.fee ? [`Fee from ${money(bags.cheapest.fee)}`, "On top of the fare"] : ["Costs extra", "Google doesn't show the fee"];
+// How a price is made up: [fare, bag].
+function madeUpOf(fare, bag) {
+  if (!bag) return [`Fare ${money(fare)}`, "Bag cost not known, so not added"];
+  if (!bag.cost) return [`Fare ${money(fare)}`, "Checked bag included"];
+  return [`Fare ${money(fare)}`, bag.estimate ? `Bag about ${money(bag.cost)} (estimate)` : `Bag ${money(bag.cost)}`];
 }
+const priceOf = x => x.total ?? x.fare ?? x.price;
 
 function drawOptions() {
   const day = { weekday: "short", day: "numeric", month: "short" };
@@ -376,28 +366,17 @@ function drawOptions() {
     const route = routeOf(o), trips = route.trips || [];
     const best = (route.options || []).find(f => state.fare === "any" || f.sameDay);
     const bestTrip = best && trips.find(t => sameFlight(t.out, best));
-    const others = trips.filter(t => t !== bestTrip).sort((a, b) => fareOf(a) - fareOf(b));
+    const others = trips.filter(t => t !== bestTrip).sort((a, b) => (a.total == null) - (b.total == null) || priceOf(a) - priceOf(b));
     const url = "https://www.google.com/travel/flights?" + new URLSearchParams({
       q: `Flights from ${o.code} to ${state.dest} on ${trip.depart} through ${trip.return}`,
       curr: trip.currency, gl: "au", hl: "en" });
     const rating = ["low", "typical", "high"].includes(route.level) ? `Google rates prices as ${route.level}` : "";
     const fact = (label, ...body) => el("div", {}, el("p", { className: "small muted" }, label), ...body);
-    const summary = () => {
-      let [bag, bagNote] = bagText(bestTrip, best.price);
-      // If a bag isn't in this fare, point to the cheapest fare on any airline that has one.
-      const withBag = trips.filter(t => t.bags?.included && fareOf(t) === t.back.price && (state.fare === "any" || t.out.sameDay))
-        .map(t => t.bags.included).sort((a, b) => a.price - b.price)[0];
-      if (bag !== "Included" && withBag) {
-        const fee = bestTrip?.bags?.cheapest.fee;
-        if (bestTrip?.bags) bag = fee ? `Fee from ${money(fee)}` : "Costs extra";
-        bagNote = `Cheapest with a bag: ${money(withBag.price)}, ${withBag.seller}`;
-      }
-      return el("div", { className: "best" },
-        fact("Cheapest return fare", el("p", { className: "value" }, money(best.price)), el("p", { className: "small" }, best.airline)),
-        fact(going, leg(best, trip.depart)),
-        fact(home, bestTrip ? leg(bestTrip.back, trip.return) : "Not looked up yet"),
-        fact("Checked bag", twoLines(bag, bagNote)));
-    };
+    const summary = () => el("div", { className: "best" },
+      fact("Cheapest with a bag", el("p", { className: "value" }, money(priceOf(best))), el("p", { className: "small" }, best.airline)),
+      fact(going, leg(best, trip.depart)),
+      fact(home, bestTrip ? leg(bestTrip.back, trip.return) : "Not looked up yet"),
+      fact("Made up of", twoLines(...madeUpOf(best.price, best.bag))));
     return el("div", { className: "card city" },
       el("div", { className: "city-head" },
         el("h3", {}, key(i), `${o.city} (${o.travellers} ${o.travellers === 1 ? "person" : "people"})`),
@@ -408,12 +387,12 @@ function drawOptions() {
       best ? summary() : route.checked ? el("p", { className: "muted" }, "No flights arrive the same day. Try “Cheapest overall”.") : null,
       others.length ? el("details", {},
         el("summary", {}, `${others.length} other ${others.length === 1 ? "option" : "options"} from ${o.city}`),
-        el("div", { className: "scroll" }, table(["Fare", "Airline", going, home, "With a checked bag"],
+        el("div", { className: "scroll" }, table(["With a bag", "Airline", going, home, "Made up of"],
           others.map(t => {
-            const fare = fareOf(t), date = t.fareDate ?? t.checked;
-            return [date === route.checked ? el("strong", {}, money(fare)) : twoLines(el("strong", {}, money(fare)), `on ${shortDate(date)}`),
+            const price = el("strong", {}, money(priceOf(t))), date = t.fareDate ?? t.checked;
+            return [date === route.checked ? price : twoLines(price, `on ${shortDate(date)}`),
               t.out.airline === t.back.airline ? t.out.airline : twoLines(t.out.airline, `Home with ${t.back.airline}`),
-              leg(t.out, trip.depart), leg(t.back, trip.return), twoLines(...bagText(t, fare))];
+              leg(t.out, trip.depart), leg(t.back, trip.return), twoLines(...madeUpOf(t.fare ?? t.back.price, t.bag))];
           })))) : null);
   }));
 }
@@ -540,6 +519,10 @@ async function load(path) {
   $("dest-set").hidden = trip.destinations.length < 2; // nothing to choose between
   segment("f-fare", "fare", [["day", "Arrives same day"], ["any", "Cheapest overall"]]);
   segment("f-range", "range", [["all", "All"], [30, "30 days"], [7, "7 days"]]);
+  $("bag-note").textContent = Object.entries(trip.bags || {}).flatMap(([airline, b]) => [
+    b.estimate ? `${airline}'s bag cost is an estimate (${money(b.eachWay)} each way) because it only shows the price while you book.` : "",
+    b.golfEachWay ? `${airline} also charges ${money(b.golfEachWay)} each way for a golf bag over 1 metre long, which isn't in these prices.` : ""
+  ]).filter(Boolean).join(" ");
   $("filters").hidden = $("content").hidden = false;
   draw();
   let width = $("plot").clientWidth;

@@ -12,17 +12,23 @@
     {
      "d": "2026-12-24",
      "any": 1134,
-     "day": 1134
+     "day": 1134,
+     "anyBag": 1205,
+     "dayBag": 1308
     },
     {
      "d": "2026-12-25",
      "any": 1134,
-     "day": 1134
+     "day": 1134,
+     "anyBag": 1205,
+     "dayBag": 1308
     },
     {
      "d": "2026-12-26",
      "any": 1066,
-     "day": 1066
+     "day": 1066,
+     "anyBag": 1149,
+     "dayBag": 1240
     }
    ],
    "google": [
@@ -185,29 +191,6 @@
    ],
    "options": [
     {
-     "price": 1066,
-     "airline": "Virgin Australia",
-     "leaves": "2027-05-02 08:30",
-     "arrives": "2027-05-02 16:45",
-     "minutes": 375,
-     "via": [
-      "BNE"
-     ],
-     "sameDay": true
-    },
-    {
-     "price": 1145,
-     "airline": "Qantas, Air New Zealand",
-     "leaves": "2027-05-02 13:00",
-     "arrives": "2027-05-03 08:25",
-     "minutes": 1045,
-     "via": [
-      "BNE",
-      "CHC"
-     ],
-     "sameDay": false
-    },
-    {
      "price": 1149,
      "airline": "Qantas",
      "leaves": "2027-05-02 17:00",
@@ -217,7 +200,12 @@
       "BNE",
       "SYD"
      ],
-     "sameDay": false
+     "sameDay": false,
+     "bag": {
+      "cost": 0,
+      "estimate": false
+     },
+     "total": 1149
     },
     {
      "price": 1149,
@@ -229,7 +217,12 @@
       "BNE",
       "SYD"
      ],
-     "sameDay": false
+     "sameDay": false,
+     "bag": {
+      "cost": 0,
+      "estimate": false
+     },
+     "total": 1149
     },
     {
      "price": 1149,
@@ -241,7 +234,12 @@
       "BNE",
       "SYD"
      ],
-     "sameDay": false
+     "sameDay": false,
+     "bag": {
+      "cost": 0,
+      "estimate": false
+     },
+     "total": 1149
     },
     {
      "price": 1163,
@@ -253,7 +251,45 @@
       "BNE",
       "SYD"
      ],
-     "sameDay": false
+     "sameDay": false,
+     "bag": {
+      "cost": 0,
+      "estimate": false
+     },
+     "total": 1163
+    },
+    {
+     "price": 1145,
+     "airline": "Qantas, Air New Zealand",
+     "leaves": "2027-05-02 13:00",
+     "arrives": "2027-05-03 08:25",
+     "minutes": 1045,
+     "via": [
+      "BNE",
+      "CHC"
+     ],
+     "sameDay": false,
+     "bag": {
+      "cost": 60,
+      "estimate": false
+     },
+     "total": 1205
+    },
+    {
+     "price": 1066,
+     "airline": "Virgin Australia",
+     "leaves": "2027-05-02 08:30",
+     "arrives": "2027-05-02 16:45",
+     "minutes": 375,
+     "via": [
+      "BNE"
+     ],
+     "sameDay": true,
+     "bag": {
+      "cost": 174,
+      "estimate": false
+     },
+     "total": 1240
     }
    ],
    "level": "low",
@@ -297,7 +333,12 @@
       "included": null
      },
      "fare": 1066,
-     "fareDate": "2026-12-26"
+     "fareDate": "2026-12-26",
+     "bag": {
+      "cost": 174,
+      "estimate": false
+     },
+     "total": 1240
     },
     {
      "checked": "2026-12-26",
@@ -335,7 +376,12 @@
        "fee": 60
       },
       "included": null
-     }
+     },
+     "bag": {
+      "cost": 60,
+      "estimate": false
+     },
+     "total": 1205
     }
    ]
   },
@@ -346,17 +392,23 @@
     {
      "d": "2026-12-24",
      "any": 718,
-     "day": 771
+     "day": 771,
+     "anyBag": 849,
+     "dayBag": 849
     },
     {
      "d": "2026-12-25",
      "any": 718,
-     "day": 771
+     "day": 771,
+     "anyBag": 849,
+     "dayBag": 849
     },
     {
      "d": "2026-12-26",
      "any": 698,
-     "day": 771
+     "day": 771,
+     "anyBag": 810,
+     "dayBag": 810
     }
    ],
    "google": [
@@ -615,6 +667,20 @@
    ],
    "options": [
     {
+     "price": 810,
+     "airline": "Qantas",
+     "leaves": "2027-05-02 10:05",
+     "arrives": "2027-05-02 15:35",
+     "minutes": 210,
+     "via": [],
+     "sameDay": true,
+     "bag": {
+      "cost": 0,
+      "estimate": false
+     },
+     "total": 810
+    },
+    {
      "price": 698,
      "airline": "Jetstar",
      "leaves": "2027-05-02 20:45",
@@ -623,7 +689,12 @@
      "via": [
       "SYD"
      ],
-     "sameDay": false
+     "sameDay": false,
+     "bag": {
+      "cost": 150,
+      "estimate": true
+     },
+     "total": 848
     },
     {
      "price": 698,
@@ -634,29 +705,12 @@
      "via": [
       "SYD"
      ],
-     "sameDay": false
-    },
-    {
-     "price": 771,
-     "airline": "Jetstar",
-     "leaves": "2027-05-02 06:55",
-     "arrives": "2027-05-02 20:00",
-     "minutes": 665,
-     "via": [
-      "MEL"
-     ],
-     "sameDay": true
-    },
-    {
-     "price": 787,
-     "airline": "Jetstar",
-     "leaves": "2027-05-02 09:00",
-     "arrives": "2027-05-02 20:00",
-     "minutes": 540,
-     "via": [
-      "MEL"
-     ],
-     "sameDay": true
+     "sameDay": false,
+     "bag": {
+      "cost": 150,
+      "estimate": true
+     },
+     "total": 848
     },
     {
      "price": 789,
@@ -667,16 +721,44 @@
      "via": [
       "AKL"
      ],
-     "sameDay": true
+     "sameDay": true,
+     "bag": {
+      "cost": 60,
+      "estimate": false
+     },
+     "total": 849
     },
     {
-     "price": 810,
-     "airline": "Qantas",
-     "leaves": "2027-05-02 10:05",
-     "arrives": "2027-05-02 15:35",
-     "minutes": 210,
-     "via": [],
-     "sameDay": true
+     "price": 839,
+     "airline": "Virgin Australia",
+     "leaves": "2027-05-02 07:40",
+     "arrives": "2027-05-02 16:45",
+     "minutes": 425,
+     "via": [
+      "MEL"
+     ],
+     "sameDay": true,
+     "bag": {
+      "cost": 70,
+      "estimate": false
+     },
+     "total": 909
+    },
+    {
+     "price": 771,
+     "airline": "Jetstar",
+     "leaves": "2027-05-02 06:55",
+     "arrives": "2027-05-02 20:00",
+     "minutes": 665,
+     "via": [
+      "MEL"
+     ],
+     "sameDay": true,
+     "bag": {
+      "cost": 150,
+      "estimate": true
+     },
+     "total": 921
     }
    ],
    "level": "typical",
@@ -719,7 +801,12 @@
       "included": null
      },
      "fare": 771,
-     "fareDate": "2026-12-26"
+     "fareDate": "2026-12-26",
+     "bag": {
+      "cost": 150,
+      "estimate": true
+     },
+     "total": 921
     },
     {
      "checked": "2026-12-25",
@@ -755,7 +842,12 @@
       "included": null
      },
      "fare": 789,
-     "fareDate": "2026-12-26"
+     "fareDate": "2026-12-26",
+     "bag": {
+      "cost": 60,
+      "estimate": false
+     },
+     "total": 849
     },
     {
      "checked": "2026-12-26",
@@ -791,7 +883,12 @@
        "fee": null
       },
       "included": null
-     }
+     },
+     "bag": {
+      "cost": 150,
+      "estimate": true
+     },
+     "total": 848
     },
     {
      "checked": "2026-12-26",
@@ -830,7 +927,12 @@
        "price": 810,
        "fee": 0
       }
-     }
+     },
+     "bag": {
+      "cost": 0,
+      "estimate": false
+     },
+     "total": 810
     },
     {
      "checked": "2026-12-26",
@@ -871,7 +973,12 @@
        "price": 909,
        "fee": 0
       }
-     }
+     },
+     "bag": {
+      "cost": 70,
+      "estimate": false
+     },
+     "total": 909
     }
    ]
   },
@@ -882,17 +989,23 @@
     {
      "d": "2026-12-24",
      "any": 590,
-     "day": 590
+     "day": 590,
+     "anyBag": 740,
+     "dayBag": 740
     },
     {
      "d": "2026-12-25",
      "any": 590,
-     "day": 590
+     "day": 590,
+     "anyBag": 740,
+     "dayBag": 740
     },
     {
      "d": "2026-12-26",
      "any": 590,
-     "day": 590
+     "day": 590,
+     "anyBag": 740,
+     "dayBag": 740
     }
    ],
    "google": [
@@ -1157,7 +1270,26 @@
      "arrives": "2027-05-02 20:00",
      "minutes": 190,
      "via": [],
-     "sameDay": true
+     "sameDay": true,
+     "bag": {
+      "cost": 150,
+      "estimate": true
+     },
+     "total": 740
+    },
+    {
+     "price": 705,
+     "airline": "Virgin Australia",
+     "leaves": "2027-05-02 11:35",
+     "arrives": "2027-05-02 16:45",
+     "minutes": 190,
+     "via": [],
+     "sameDay": true,
+     "bag": {
+      "cost": 70,
+      "estimate": false
+     },
+     "total": 775
     },
     {
      "price": 648,
@@ -1168,7 +1300,12 @@
      "via": [
       "AKL"
      ],
-     "sameDay": false
+     "sameDay": false,
+     "bag": {
+      "cost": 150,
+      "estimate": true
+     },
+     "total": 798
     },
     {
      "price": 648,
@@ -1179,16 +1316,12 @@
      "via": [
       "AKL"
      ],
-     "sameDay": false
-    },
-    {
-     "price": 705,
-     "airline": "Virgin Australia",
-     "leaves": "2027-05-02 11:35",
-     "arrives": "2027-05-02 16:45",
-     "minutes": 190,
-     "via": [],
-     "sameDay": true
+     "sameDay": false,
+     "bag": {
+      "cost": 150,
+      "estimate": true
+     },
+     "total": 798
     },
     {
      "price": 740,
@@ -1199,7 +1332,12 @@
      "via": [
       "AKL"
      ],
-     "sameDay": true
+     "sameDay": true,
+     "bag": {
+      "cost": 60,
+      "estimate": false
+     },
+     "total": 800
     },
     {
      "price": 751,
@@ -1210,7 +1348,12 @@
      "via": [
       "BNE"
      ],
-     "sameDay": true
+     "sameDay": true,
+     "bag": {
+      "cost": 70,
+      "estimate": false
+     },
+     "total": 821
     }
    ],
    "level": "typical",
@@ -1254,7 +1397,12 @@
       }
      },
      "fare": 590,
-     "fareDate": "2026-12-26"
+     "fareDate": "2026-12-26",
+     "bag": {
+      "cost": 150,
+      "estimate": true
+     },
+     "total": 740
     },
     {
      "checked": "2026-12-25",
@@ -1293,7 +1441,12 @@
       }
      },
      "fare": 705,
-     "fareDate": "2026-12-26"
+     "fareDate": "2026-12-26",
+     "bag": {
+      "cost": 70,
+      "estimate": false
+     },
+     "total": 775
     },
     {
      "checked": "2026-12-25",
@@ -1327,7 +1480,12 @@
       "included": null
      },
      "fare": 740,
-     "fareDate": "2026-12-26"
+     "fareDate": "2026-12-26",
+     "bag": {
+      "cost": 60,
+      "estimate": false
+     },
+     "total": 800
     },
     {
      "checked": "2026-12-25",
@@ -1364,7 +1522,12 @@
       }
      },
      "fare": 836,
-     "fareDate": "2026-12-26"
+     "fareDate": "2026-12-26",
+     "bag": {
+      "cost": 0,
+      "estimate": false
+     },
+     "total": 836
     }
    ]
   }

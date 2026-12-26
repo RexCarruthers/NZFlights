@@ -10,5 +10,11 @@
   ],
   "destinations": [
     { "code": "ZQN", "city": "Queenstown" }
-  ]
+  ],
+  "bags": {
+    "Jetstar": { "eachWay": 75, "estimate": true, "golfEachWay": 40 },
+    "Virgin Australia": { "eachWay": 87 },
+    "Air New Zealand": { "eachWay": 30 },
+    "Qantas": { "eachWay": 0 }
+  }
 }
