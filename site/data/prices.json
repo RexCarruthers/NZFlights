@@ -6,7 +6,7 @@
  },
  "routes": {
   "ROK-ZQN": {
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "error": null,
    "history": [
     {
@@ -37,6 +37,11 @@
     },
     {
      "d": "2026-12-28",
+     "day": 1066,
+     "dayBag": 1240
+    },
+    {
+     "d": "2026-12-29",
      "day": 1066,
      "dayBag": 1240
     }
@@ -204,6 +209,10 @@
     ],
     [
      "2026-12-28",
+     1145
+    ],
+    [
+     "2026-12-29",
      1066
     ]
    ],
@@ -232,7 +241,9 @@
    ],
    "trips": [
     {
-     "checked": "2026-12-26",
+     "checked": "2026-12-29",
+     "fareDate": "2026-12-29",
+     "fare": 1066,
      "out": {
       "price": 1066,
       "airline": "Virgin Australia",
@@ -256,17 +267,7 @@
       ],
       "sameDay": true
      },
-     "bags": {
-      "cheapest": {
-       "name": null,
-       "seller": "Virgin Australia",
-       "price": 1066,
-       "fee": null
-      },
-      "included": null
-     },
-     "fare": 1066,
-     "fareDate": "2026-12-28",
+     "bags": null,
      "bag": {
       "cost": 174,
       "estimate": false
@@ -276,7 +277,7 @@
    ]
   },
   "BNE-ZQN": {
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "error": null,
    "history": [
     {
@@ -308,6 +309,11 @@
     {
      "d": "2026-12-28",
      "day": 724,
+     "dayBag": 849
+    },
+    {
+     "d": "2026-12-29",
+     "day": 734,
      "dayBag": 849
     }
    ],
@@ -571,6 +577,10 @@
     [
      "2026-12-28",
      698
+    ],
+    [
+     "2026-12-29",
+     698
     ]
    ],
    "options": [
@@ -591,22 +601,6 @@
      "total": 849
     },
     {
-     "price": 724,
-     "airline": "Jetstar",
-     "leaves": "2027-05-02 06:55",
-     "arrives": "2027-05-02 20:00",
-     "minutes": 665,
-     "via": [
-      "MEL"
-     ],
-     "sameDay": true,
-     "bag": {
-      "cost": 150,
-      "estimate": true
-     },
-     "total": 874
-    },
-    {
      "price": 824,
      "airline": "Air New Zealand",
      "leaves": "2027-05-02 09:20",
@@ -623,7 +617,23 @@
      "total": 884
     },
     {
-     "price": 741,
+     "price": 734,
+     "airline": "Jetstar",
+     "leaves": "2027-05-02 06:55",
+     "arrives": "2027-05-02 20:00",
+     "minutes": 665,
+     "via": [
+      "MEL"
+     ],
+     "sameDay": true,
+     "bag": {
+      "cost": 150,
+      "estimate": true
+     },
+     "total": 884
+    },
+    {
+     "price": 751,
      "airline": "Jetstar",
      "leaves": "2027-05-02 09:00",
      "arrives": "2027-05-02 20:00",
@@ -636,7 +646,7 @@
       "cost": 150,
       "estimate": true
      },
-     "total": 891
+     "total": 901
     },
     {
      "price": 839,
@@ -677,7 +687,7 @@
    "trips": [
     {
      "checked": "2026-12-27",
-     "fareDate": "2026-12-28",
+     "fareDate": "2026-12-29",
      "fare": 960,
      "out": {
       "price": 960,
@@ -720,49 +730,8 @@
      "total": 960
     },
     {
-     "checked": "2026-12-27",
-     "fareDate": "2026-12-28",
-     "fare": 724,
-     "out": {
-      "price": 724,
-      "airline": "Jetstar",
-      "leaves": "2027-05-02 06:55",
-      "arrives": "2027-05-02 20:00",
-      "minutes": 665,
-      "via": [
-       "MEL"
-      ],
-      "sameDay": true
-     },
-     "back": {
-      "price": 724,
-      "airline": "Jetstar",
-      "leaves": "2027-05-07 13:35",
-      "arrives": "2027-05-07 19:15",
-      "minutes": 460,
-      "via": [
-       "AKL"
-      ],
-      "sameDay": true
-     },
-     "bags": {
-      "cheapest": {
-       "name": null,
-       "seller": "Jetstar",
-       "price": 724,
-       "fee": null
-      },
-      "included": null
-     },
-     "bag": {
-      "cost": 150,
-      "estimate": true
-     },
-     "total": 874
-    },
-    {
      "checked": "2026-12-28",
-     "fareDate": "2026-12-28",
+     "fareDate": "2026-12-29",
      "fare": 789,
      "out": {
       "price": 789,
@@ -803,7 +772,7 @@
     },
     {
      "checked": "2026-12-28",
-     "fareDate": "2026-12-28",
+     "fareDate": "2026-12-29",
      "fare": 849,
      "out": {
       "price": 849,
@@ -844,11 +813,52 @@
       "estimate": false
      },
      "total": 919
+    },
+    {
+     "checked": "2026-12-29",
+     "fareDate": "2026-12-29",
+     "fare": 734,
+     "out": {
+      "price": 734,
+      "airline": "Jetstar",
+      "leaves": "2027-05-02 06:55",
+      "arrives": "2027-05-02 20:00",
+      "minutes": 665,
+      "via": [
+       "MEL"
+      ],
+      "sameDay": true
+     },
+     "back": {
+      "price": 734,
+      "airline": "Jetstar",
+      "leaves": "2027-05-07 13:35",
+      "arrives": "2027-05-07 19:15",
+      "minutes": 460,
+      "via": [
+       "AKL"
+      ],
+      "sameDay": true
+     },
+     "bags": {
+      "cheapest": {
+       "name": null,
+       "seller": "Jetstar",
+       "price": 734,
+       "fee": null
+      },
+      "included": null
+     },
+     "bag": {
+      "cost": 150,
+      "estimate": true
+     },
+     "total": 884
     }
    ]
   },
   "MEL-ZQN": {
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "error": null,
    "history": [
     {
@@ -879,6 +889,11 @@
     },
     {
      "d": "2026-12-28",
+     "day": 590,
+     "dayBag": 740
+    },
+    {
+     "d": "2026-12-29",
      "day": 590,
      "dayBag": 740
     }
@@ -1143,6 +1158,10 @@
     [
      "2026-12-27",
      590
+    ],
+    [
+     "2026-12-28",
+     590
     ]
    ],
    "options": [
@@ -1280,7 +1299,7 @@
       }
      },
      "fare": 705,
-     "fareDate": "2026-12-28",
+     "fareDate": "2026-12-29",
      "bag": {
       "cost": 70,
       "estimate": false
@@ -1319,7 +1338,7 @@
       "included": null
      },
      "fare": 740,
-     "fareDate": "2026-12-28",
+     "fareDate": "2026-12-29",
      "bag": {
       "cost": 60,
       "estimate": false
@@ -1361,7 +1380,7 @@
       }
      },
      "fare": 836,
-     "fareDate": "2026-12-28",
+     "fareDate": "2026-12-29",
      "bag": {
       "cost": 0,
       "estimate": false
@@ -1370,7 +1389,7 @@
     },
     {
      "checked": "2026-12-28",
-     "fareDate": "2026-12-28",
+     "fareDate": "2026-12-29",
      "fare": 590,
      "out": {
       "price": 590,
@@ -1413,5 +1432,5 @@
    ]
   }
  },
- "updated": "2026-12-28T09:59+10:00"
+ "updated": "2026-12-29T13:02+10:00"
 }
