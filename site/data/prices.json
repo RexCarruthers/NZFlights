@@ -6,7 +6,7 @@
  },
  "routes": {
   "ROK-ZQN": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "error": null,
    "history": [
     {
@@ -49,6 +49,11 @@
      "d": "2026-12-30",
      "day": 1086,
      "dayBag": 1260
+    },
+    {
+     "d": "2026-12-31",
+     "day": 1133,
+     "dayBag": 1307
     }
    ],
    "google": [
@@ -222,12 +227,16 @@
     ],
     [
      "2026-12-30",
-     1086
+     1145
+    ],
+    [
+     "2026-12-31",
+     1133
     ]
    ],
    "options": [
     {
-     "price": 1086,
+     "price": 1133,
      "airline": "Virgin Australia",
      "leaves": "2027-05-02 08:30",
      "arrives": "2027-05-02 16:45",
@@ -240,7 +249,7 @@
       "cost": 174,
       "estimate": false
      },
-     "total": 1260
+     "total": 1307
     }
    ],
    "level": "low",
@@ -250,11 +259,11 @@
    ],
    "trips": [
     {
-     "checked": "2026-12-30",
-     "fareDate": "2026-12-30",
-     "fare": 1086,
+     "checked": "2026-12-31",
+     "fareDate": "2026-12-31",
+     "fare": 1133,
      "out": {
-      "price": 1086,
+      "price": 1133,
       "airline": "Virgin Australia",
       "leaves": "2027-05-02 08:30",
       "arrives": "2027-05-02 16:45",
@@ -265,7 +274,7 @@
       "sameDay": true
      },
      "back": {
-      "price": 1086,
+      "price": 1133,
       "airline": "Virgin Australia",
       "leaves": "2027-05-07 14:25",
       "arrives": "2027-05-07 21:35",
@@ -280,7 +289,7 @@
       "cheapest": {
        "name": null,
        "seller": "Virgin Australia",
-       "price": 1086,
+       "price": 1133,
        "fee": null
       },
       "included": null
@@ -289,12 +298,12 @@
       "cost": 174,
       "estimate": false
      },
-     "total": 1260
+     "total": 1307
     }
    ]
   },
   "BNE-ZQN": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "error": null,
    "history": [
     {
@@ -335,6 +344,11 @@
     },
     {
      "d": "2026-12-30",
+     "day": 734,
+     "dayBag": 849
+    },
+    {
+     "d": "2026-12-31",
      "day": 734,
      "dayBag": 849
     }
@@ -607,6 +621,10 @@
     [
      "2026-12-30",
      721
+    ],
+    [
+     "2026-12-31",
+     721
     ]
    ],
    "options": [
@@ -691,7 +709,7 @@
      "total": 909
     },
     {
-     "price": 849,
+     "price": 848,
      "airline": "Virgin Australia",
      "leaves": "2027-05-02 09:55",
      "arrives": "2027-05-02 15:40",
@@ -702,7 +720,7 @@
       "cost": 70,
       "estimate": false
      },
-     "total": 919
+     "total": 918
     }
    ],
    "level": "typical",
@@ -712,52 +730,49 @@
    ],
    "trips": [
     {
-     "checked": "2026-12-27",
-     "fareDate": "2026-12-30",
-     "fare": 960,
+     "checked": "2026-12-29",
+     "fareDate": "2026-12-31",
+     "fare": 734,
      "out": {
-      "price": 960,
-      "airline": "Qantas",
-      "leaves": "2027-05-02 10:05",
-      "arrives": "2027-05-02 15:35",
-      "minutes": 210,
-      "via": [],
+      "price": 734,
+      "airline": "Jetstar",
+      "leaves": "2027-05-02 06:55",
+      "arrives": "2027-05-02 20:00",
+      "minutes": 665,
+      "via": [
+       "MEL"
+      ],
       "sameDay": true
      },
      "back": {
-      "price": 819,
-      "airline": "Qantas",
-      "leaves": "2027-05-07 15:25",
-      "arrives": "2027-05-08 12:40",
-      "minutes": 1395,
+      "price": 734,
+      "airline": "Jetstar",
+      "leaves": "2027-05-07 13:35",
+      "arrives": "2027-05-07 19:15",
+      "minutes": 460,
       "via": [
-       "SYD"
+       "AKL"
       ],
-      "sameDay": false
+      "sameDay": true
      },
      "bags": {
       "cheapest": {
        "name": null,
-       "seller": "Qantas",
-       "price": 869,
-       "fee": 0
+       "seller": "Jetstar",
+       "price": 734,
+       "fee": null
       },
-      "included": {
-       "name": null,
-       "seller": "Qantas",
-       "price": 869,
-       "fee": 0
-      }
+      "included": null
      },
      "bag": {
-      "cost": 0,
-      "estimate": false
+      "cost": 150,
+      "estimate": true
      },
-     "total": 960
+     "total": 884
     },
     {
-     "checked": "2026-12-28",
-     "fareDate": "2026-12-30",
+     "checked": "2026-12-31",
+     "fareDate": "2026-12-31",
      "fare": 789,
      "out": {
       "price": 789,
@@ -797,11 +812,55 @@
      "total": 849
     },
     {
-     "checked": "2026-12-28",
-     "fareDate": "2026-12-30",
-     "fare": 849,
+     "checked": "2026-12-31",
+     "fareDate": "2026-12-31",
+     "fare": 959,
      "out": {
-      "price": 849,
+      "price": 959,
+      "airline": "Qantas",
+      "leaves": "2027-05-02 10:05",
+      "arrives": "2027-05-02 15:35",
+      "minutes": 210,
+      "via": [],
+      "sameDay": true
+     },
+     "back": {
+      "price": 959,
+      "airline": "Qantas",
+      "leaves": "2027-05-07 15:25",
+      "arrives": "2027-05-07 20:20",
+      "minutes": 415,
+      "via": [
+       "SYD"
+      ],
+      "sameDay": true
+     },
+     "bags": {
+      "cheapest": {
+       "name": "Economy Sale",
+       "seller": "Qantas",
+       "price": 959,
+       "fee": 0
+      },
+      "included": {
+       "name": "Economy Sale",
+       "seller": "Qantas",
+       "price": 959,
+       "fee": 0
+      }
+     },
+     "bag": {
+      "cost": 0,
+      "estimate": false
+     },
+     "total": 959
+    },
+    {
+     "checked": "2026-12-31",
+     "fareDate": "2026-12-31",
+     "fare": 848,
+     "out": {
+      "price": 848,
       "airline": "Virgin Australia",
       "leaves": "2027-05-02 09:55",
       "arrives": "2027-05-02 15:40",
@@ -810,7 +869,7 @@
       "sameDay": true
      },
      "back": {
-      "price": 849,
+      "price": 848,
       "airline": "Virgin Australia",
       "leaves": "2027-05-07 14:25",
       "arrives": "2027-05-07 19:35",
@@ -824,13 +883,13 @@
       "cheapest": {
        "name": "Lite",
        "seller": "Virgin Australia",
-       "price": 849,
+       "price": 848,
        "fee": null
       },
       "included": {
        "name": "Choice",
        "seller": "Virgin Australia",
-       "price": 919,
+       "price": 918,
        "fee": 0
       }
      },
@@ -838,53 +897,12 @@
       "cost": 70,
       "estimate": false
      },
-     "total": 919
-    },
-    {
-     "checked": "2026-12-29",
-     "fareDate": "2026-12-30",
-     "fare": 734,
-     "out": {
-      "price": 734,
-      "airline": "Jetstar",
-      "leaves": "2027-05-02 06:55",
-      "arrives": "2027-05-02 20:00",
-      "minutes": 665,
-      "via": [
-       "MEL"
-      ],
-      "sameDay": true
-     },
-     "back": {
-      "price": 734,
-      "airline": "Jetstar",
-      "leaves": "2027-05-07 13:35",
-      "arrives": "2027-05-07 19:15",
-      "minutes": 460,
-      "via": [
-       "AKL"
-      ],
-      "sameDay": true
-     },
-     "bags": {
-      "cheapest": {
-       "name": null,
-       "seller": "Jetstar",
-       "price": 734,
-       "fee": null
-      },
-      "included": null
-     },
-     "bag": {
-      "cost": 150,
-      "estimate": true
-     },
-     "total": 884
+     "total": 918
     }
    ]
   },
   "MEL-ZQN": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "error": null,
    "history": [
     {
@@ -925,6 +943,11 @@
     },
     {
      "d": "2026-12-30",
+     "day": 590,
+     "dayBag": 740
+    },
+    {
+     "d": "2026-12-31",
      "day": 590,
      "dayBag": 740
     }
@@ -1197,6 +1220,10 @@
     [
      "2026-12-29",
      590
+    ],
+    [
+     "2026-12-30",
+     590
     ]
    ],
    "options": [
@@ -1334,7 +1361,7 @@
       }
      },
      "fare": 705,
-     "fareDate": "2026-12-30",
+     "fareDate": "2026-12-31",
      "bag": {
       "cost": 70,
       "estimate": false
@@ -1373,7 +1400,7 @@
       "included": null
      },
      "fare": 740,
-     "fareDate": "2026-12-30",
+     "fareDate": "2026-12-31",
      "bag": {
       "cost": 60,
       "estimate": false
@@ -1415,7 +1442,7 @@
       }
      },
      "fare": 836,
-     "fareDate": "2026-12-30",
+     "fareDate": "2026-12-31",
      "bag": {
       "cost": 0,
       "estimate": false
@@ -1423,8 +1450,8 @@
      "total": 836
     },
     {
-     "checked": "2026-12-28",
-     "fareDate": "2026-12-30",
+     "checked": "2026-12-31",
+     "fareDate": "2026-12-31",
      "fare": 590,
      "out": {
       "price": 590,
@@ -1467,5 +1494,5 @@
    ]
   }
  },
- "updated": "2026-12-30T11:22+10:00"
+ "updated": "2026-12-31T11:07+10:00"
 }
